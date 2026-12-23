@@ -1,0 +1,44 @@
+.map-page { overflow: hidden; }
+#map { position: fixed; inset: 0; background: #0b1a24; font: inherit; }
+
+.panel { position: fixed; top: 16px; left: 16px; z-index: 1000; width: 290px; max-height: calc(100svh - 32px); padding: 16px 18px; overflow-y: auto; border-radius: 10px; background: rgb(20 21 31 / 0.92); box-shadow: 0 10px 34px rgb(0 0 0 / 0.45); }
+.panel .brand { font-size: 1.1rem; text-decoration: none; }
+.panel h1 { margin-top: 12px; font-size: 2rem; }
+#online { margin-top: 4px; color: var(--text-soft); }
+.demo { margin-top: 10px; padding: 7px 10px; border-radius: 6px; background: #6b4a12; font-size: 1rem; line-height: 1.3; }
+#busiest { margin: 14px 0; padding: 0; list-style: none; }
+#busiest button { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 6px 8px; margin-inline: -8px; width: calc(100% + 16px); border: 0; border-radius: 5px; background: none; text-align: left; cursor: pointer; }
+#busiest button:hover { background: rgb(236 233 226 / 0.12); }
+#busiest span:last-child { color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.panel details { border-top: 1px solid var(--line); padding-top: 10px; font-size: 1rem; line-height: 1.4; color: var(--text-soft); }
+.panel summary { cursor: pointer; color: var(--text); }
+.panel details p { margin-top: 10px; }
+.panel .legal { font-size: 0.82rem; }
+
+/* Number of players on a map, when zoomed out */
+.count { display: grid; place-items: center; border: 2px solid var(--text); border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 1rem; line-height: 1; box-shadow: 0 3px 12px rgb(0 0 0 / 0.55); }
+.count:hover { background: #6071ff; }
+
+/* A single player. Markers glide to their next position until the next update arrives. */
+.player { transition: transform 10s linear; }
+.no-glide .player, .leaflet-zoom-anim .player { transition: none; }
+.leaflet-zoom-anim .player.leaflet-zoom-animated { transition: transform 0.25s cubic-bezier(0, 0, 0.25, 1); }
+.player > div { position: relative; width: 34px; height: 34px; padding: 4px; border: 2px solid var(--text); border-radius: 50%; background: var(--ink); box-shadow: 0 2px 8px rgb(0 0 0 / 0.6); }
+.player img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.player .tag { position: absolute; top: -13px; right: -11px; width: 21px; height: 21px; }
+
+.map-name { border: 0; background: none; box-shadow: none; color: #fff; font: 800 1.15rem/1 Alegreya, Georgia, serif; text-shadow: 0 0 4px #000, 0 1px 8px #000; white-space: nowrap; }
+.map-name::before { display: none; }
+.leaflet-container .leaflet-popup-content-wrapper, .leaflet-container .leaflet-popup-tip { background: var(--ink); color: var(--text); }
+.leaflet-container .leaflet-popup-content { margin: 12px 16px; font: 400 1.05rem/1.35 "Alegreya Sans", sans-serif; }
+.leaflet-container .leaflet-popup-content b { display: block; font-size: 1.15rem; }
+.leaflet-bar a { background: var(--ink); color: var(--text); border-color: var(--line); }
+.leaflet-bar a:hover, .leaflet-bar a.leaflet-disabled { background: var(--ink-raised); color: var(--text); }
+
+@media (max-width: 700px) {
+  .panel { inset: auto 8px 8px; width: auto; max-height: 42svh; padding: 12px 16px; }
+  .panel h1 { margin-top: 6px; font-size: 1.5rem; }
+  #busiest { margin: 8px 0; }
+  #busiest li:nth-child(n + 4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .player { transition: none; } }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live map of Tyria - GW2RPC (unofficial site)</title>
+    <meta name="description" content="See where GW2RPC players are exploring Tyria right now." />
+    <meta name="theme-color" content="#14151f" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon-16x16.png" />
+    <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/static/css/site.css" />
+    <link rel="stylesheet" href="/static/css/map.css" />
+    <script defer src="/static/vendor/leaflet/leaflet.js"></script>
+    <script type="module" src="/static/js/map.js"></script>
+  </head>
+  <body class="map-page">
+    <main id="map" aria-label="Map of Tyria"></main>
+
+    <aside class="panel" aria-labelledby="map-title">
+      <a class="brand" href="/"><img src="/static/img/logo.png" alt="" width="30" height="30" />GW2RPC</a>
+      <h1 id="map-title">Tyria, right now</h1>
+      <p id="online" role="status">Looking for players</p>
+      <p class="demo" id="demo" hidden>This is a demo. All players on it are made up.</p>
+      <ol id="busiest" aria-label="Busiest maps"></ol>
+      <details>
+        <summary>About this map</summary>
+        <p>It shows players who chose to share their position with GW2RPC. Positions are about a minute old and slightly rounded, and there are no names. World vs. World, PvP and instances are never shown.</p>
+        <p>Map by ArenaNet, loaded from their servers. Shown with <a href="https://leafletjs.com">Leaflet</a>.</p>
+        <p class="legal">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p>
+      </details>
+    </aside>
+  </body>
+</html>

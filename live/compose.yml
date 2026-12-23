@@ -1,0 +1,15 @@
+services:
+  live:
+    build:
+      context: ..
+      dockerfile: live/Dockerfile
+    image: gw2rpc-live
+    restart: unless-stopped
+    ports:
+      # Only reachable from the server itself. Apache forwards /api/live/ to it.
+      - "127.0.0.1:8090:8090"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 64

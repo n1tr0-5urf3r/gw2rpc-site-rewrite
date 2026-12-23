@@ -1,9 +1,10 @@
+| `tools/check-container.sh` | Tries out the containers || `tools/check-container.sh`, `tools/deploy.sh` | Try out the containers, and start them on the server |
 <div align="center">
   <img src="./site/static/img/logo.png" alt="GW2RPC Logo" width="140"/>
 
   <h1>gw2rpc.info</h1>
 
-[![Check & Deploy](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/deploy.yml/badge.svg)](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/deploy.yml)
+[![Containers](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/containers.yml/badge.svg)](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/containers.yml)
 </div>
 
 The website of [GW2RPC](https://github.com/Maselkov/GW2RPC), which shows your Guild Wars 2 status on Discord, and the small API its clients use. It is plain HTML, CSS and JavaScript without a build step: the contents of `site` are served as they are.
@@ -33,7 +34,7 @@ Serve the `site` folder with any web server, for example:
 python -m http.server --directory site
 ```
 
-Run the checks with `bash tools/check.sh`. GitHub runs them for every push, and deploys `master` if they pass.
+Run the checks with `bash tools/check.sh`. GitHub runs them for every push, and [deploys](DEPLOYMENT.md) `master` if they pass.
 
 **New maps and bosses:** upload the image to the Discord application, add the entry to `site/api/v2/registry.json` and run `bash tools/update-art.sh`.
 

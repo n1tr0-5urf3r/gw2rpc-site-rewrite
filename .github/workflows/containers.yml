@@ -1,7 +1,8 @@
 name: Containers
 
 # Tests the website and the position service for the live map, and publishes their images to
-# ghcr.io/<owner>/gw2rpc-site and gw2rpc-live. Only master is published.
+# ghcr.io/<owner>/gw2rpc-site and gw2rpc-live. Then the server pulls and starts them.
+# Only master is published and deployed.
 on:
   push:
     paths: ["site/**", "live/**", "docker/**", "tools/**", "compose.yml", ".dockerignore", ".github/workflows/containers.yml"]
@@ -57,6 +58,10 @@ jobs:
 
       - name: Build the position service
         uses: docker/build-push-action@v7
+        env:
+          # Without a changing date, an unchanged service results in the same image. Then a change
+          # to the website does not restart it, which would clear the live map.
+          SOURCE_DATE_EPOCH: 0
         with:
           context: .
           file: live/Dockerfile
@@ -89,3 +94,37 @@ jobs:
               docker push "$REGISTRY/$name:$tag"
             done
           done
+
+  deploy:
+    name: Deploy
+    needs: images
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+    env:
+      HOST: ${{ secrets.SSH_HOST }}
+      PORT: ${{ secrets.SSH_PORT || vars.SSH_PORT }}
+    steps:
+      # The key can only start docker/gw2rpc-deploy, whatever is asked for here. See DEPLOYMENT.md.
+      - name: Let the server pull and start the containers
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ~/.ssh
+          (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/key)
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
+          printf '%s' "$TOKEN" | ssh -i ~/.ssh/key -p "$PORT" "$SSH_USER@$HOST" deploy
+
+      - name: Check the website
+        run: |
+          for path in / /changelog/ /map/ /api/v2/registry /api/v2/build /api/live/players; do
+            curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null "https://gw2rpc.info$path" \
+              || { echo "::error::https://gw2rpc.info$path does not answer. Does the web server forward to the container?"; failed=1; }
+          done
+          [ -z "${failed:-}" ]

@@ -1,7 +1,5 @@
 # Runs gw2rpc.info: the website and the position service for the live map.
-# This file is all that the server needs.
-#
-#   docker compose pull && docker compose up -d
+# On the server it lies in /opt/gw2rpc, see DEPLOYMENT.md.
 #
 # To go back to an older version, put its tag into a file named .env next to this one, for
 # example SITE_TAG=sha-1a2b3c4 or LIVE_TAG=sha-1a2b3c4.

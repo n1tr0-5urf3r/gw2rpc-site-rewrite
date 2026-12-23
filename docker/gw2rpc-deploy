@@ -1,0 +1,35 @@
+#!/bin/bash
+# Installed on the server as /usr/local/sbin/gw2rpc-deploy, owned by root. GitHub Actions starts
+# it over SSH after new images were published. The SSH key can run nothing but this script, and
+# compose.yml can only be changed on the server. So whoever has the key can restart the website,
+# but cannot take over the server.
+#
+# Reads a password for ghcr.io from standard input, which expires with the workflow.
+set -euo pipefail
+umask 077
+cd /opt/gw2rpc
+
+DOCKER_CONFIG="$(mktemp -d)"
+export DOCKER_CONFIG
+trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+head -c 4096 | docker login ghcr.io --username github --password-stdin >/dev/null 2>&1
+
+# Pull first, so that the running website is only touched if both images are there.
+docker compose pull --quiet
+docker compose up --detach --remove-orphans
+
+address="$(docker compose port site 8080)"
+for _ in $(seq 30); do
+  if curl -fsS -o /dev/null "http://$address/api/v2/registry" 2>/dev/null &&
+     curl -fsS -o /dev/null "http://$address/api/live/health" 2>/dev/null; then
+    docker image prune --force >/dev/null
+    echo 'The containers are running.'
+    exit 0
+  fi
+  sleep 1
+done
+
+echo 'The containers do not answer.' >&2
+docker compose ps >&2
+docker compose logs --tail 30 --no-log-prefix live >&2
+exit 1

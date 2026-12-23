@@ -41,7 +41,9 @@ impl App {
 
     pub fn router(&self) -> Router {
         Router::new()
-            .route("/api/live/position", post(share).delete(leave))
+            .route("/api/live/position", post(share))
+            // Not DELETE, because firewalls like ModSecurity block that by default.
+            .route("/api/live/leave", post(leave))
             .route("/api/live/players", get(players))
             .route("/api/live/health", get(|| async { "ok" }))
             .layer(DefaultBodyLimit::max(MAX_BODY))
@@ -198,10 +200,10 @@ mod tests {
         json!({ "id": ID, "map": 15, "x": 44000.0, "y": 29000.0, "profession": 1, "specialization": 27, "mount": 5, "commander": true })
     }
 
-    async fn send(app: &App, method: &str, body: String, address: &str) -> StatusCode {
+    async fn send(app: &App, action: &str, body: String, address: &str) -> StatusCode {
         let request = Request::builder()
-            .method(method)
-            .uri("/api/live/position")
+            .method("POST")
+            .uri(format!("/api/live/{action}"))
             .header("content-type", "application/json")
             .header("x-forwarded-for", address)
             .extension(ConnectInfo(SocketAddr::from(([127, 0, 0, 1], 1))))
@@ -220,7 +222,7 @@ mod tests {
     #[tokio::test]
     async fn shares_a_position_without_revealing_the_secret() {
         let app = App::new();
-        assert_eq!(send(&app, "POST", position().to_string(), "192.0.2.1").await, StatusCode::NO_CONTENT);
+        assert_eq!(send(&app, "position", position().to_string(), "192.0.2.1").await, StatusCode::NO_CONTENT);
 
         let players = visible(&app).await;
         let player = &players["players"][0];
@@ -240,7 +242,7 @@ mod tests {
             let app = App::new();
             let mut body = position();
             body["name"] = json!(name);
-            assert_eq!(send(&app, "POST", body.to_string(), "192.0.2.1").await, StatusCode::NO_CONTENT);
+            assert_eq!(send(&app, "position", body.to_string(), "192.0.2.1").await, StatusCode::NO_CONTENT);
             assert_eq!(visible(&app).await["players"][0]["n"], name);
         }
     }
@@ -248,19 +250,19 @@ mod tests {
     #[tokio::test]
     async fn leaving_takes_effect_at_once() {
         let app = App::new();
-        send(&app, "POST", position().to_string(), "192.0.2.1").await;
-        assert_eq!(send(&app, "DELETE", json!({ "id": ID }).to_string(), "192.0.2.1").await, StatusCode::NO_CONTENT);
+        send(&app, "position", position().to_string(), "192.0.2.1").await;
+        assert_eq!(send(&app, "leave", json!({ "id": ID }).to_string(), "192.0.2.1").await, StatusCode::NO_CONTENT);
         assert_eq!(visible(&app).await["players"], json!([]));
     }
 
     #[tokio::test]
     async fn entering_a_forbidden_map_hides_the_player() {
         let app = App::new();
-        send(&app, "POST", position().to_string(), "192.0.2.1").await;
+        send(&app, "position", position().to_string(), "192.0.2.1").await;
 
         let mut in_wvw = position();
         in_wvw["map"] = json!(38);
-        assert_eq!(send(&app, "POST", in_wvw.to_string(), "192.0.2.1").await, StatusCode::UNPROCESSABLE_ENTITY);
+        assert_eq!(send(&app, "position", in_wvw.to_string(), "192.0.2.1").await, StatusCode::UNPROCESSABLE_ENTITY);
         assert_eq!(visible(&app).await["players"], json!([]));
     }
 
@@ -291,7 +293,7 @@ mod tests {
         }
 
         for (index, body) in cases.into_iter().enumerate() {
-            let status = send(&app, "POST", body.clone(), &format!("192.0.2.{index}")).await;
+            let status = send(&app, "position", body.clone(), &format!("192.0.2.{index}")).await;
             assert!(status.is_client_error(), "{status} for {:.80}", body);
         }
         assert_eq!(visible(&app).await["players"], json!([]));
@@ -304,7 +306,7 @@ mod tests {
             let mut body = position();
             body["id"] = json!(format!("{index:032x}"));
             // The first entry is made up by the sender and must not help.
-            send(&app, "POST", body.to_string(), &format!("10.0.0.{index}, 192.0.2.1")).await;
+            send(&app, "position", body.to_string(), &format!("10.0.0.{index}, 192.0.2.1")).await;
         }
         assert_eq!(visible(&app).await["players"].as_array().unwrap().len(), 6);
     }

@@ -38,7 +38,7 @@ expect 404 text/html /api/v2/does-not-exist
 expect 200 application/json /api/live/players
 expect 204 '' /api/live/position "${json[@]}" -d "$position"
 expect 422 '' /api/live/position "${json[@]}" -d "${position/15/38}"
-expect 204 '' /api/live/position "${json[@]}" -X DELETE -d '{"id":"00112233445566778899aabbccddeeff"}'
+expect 204 '' /api/live/leave "${json[@]}" -d '{"id":"00112233445566778899aabbccddeeff"}'
 
 location="$(curl -s -o /dev/null -w '%{redirect_url}' "$url/copy-paste?chat_code=%5B%26BA%3D%5D")"
 [[ "$location" == *'/copy-paste/?chat_code=%5B%26BA%3D%5D' ]] || { echo "ERROR: the redirect loses the query: $location" >&2; errors=$((errors + 1)); }

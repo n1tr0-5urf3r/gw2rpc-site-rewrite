@@ -23,7 +23,7 @@ It runs next to the website, see [DEPLOYMENT.md](../DEPLOYMENT.md).
 | Request | Purpose |
 |---|---|
 | `POST /api/live/position` | Shares a position. Clients send every 10 seconds |
-| `DELETE /api/live/position` | Stops sharing at once. Body: `{"id": "..."}` |
+| `POST /api/live/leave` | Stops sharing at once| Stops sharing at once. Body: `{"id": "..."}` |
 | `GET /api/live/players` | Everything the map shows, renewed every 5 seconds |
 | `GET /api/live/health` | Answers `ok` |
 

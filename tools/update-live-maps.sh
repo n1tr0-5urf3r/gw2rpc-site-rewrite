@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Writes the maps on which players can share their position: open world and cities only.
-# Used by both the map page and the position service. Rebuild the service after a change.
+# Used by both the map page and the position service. Pushing a change also builds a new image of the service.
 set -euo pipefail
 cd "$(dirname "$0")/../site"
 

@@ -15,10 +15,10 @@ Positions come from the clients and cannot be verified, so somebody could send m
 
 ## Installing on the server
 
-1. Start the container. Run this in the root of the repository:
+1. Copy [`compose.yml`](compose.yml) to a folder on the server, for example `/opt/gw2rpc-live`. Nothing else from this repository is needed. Start the container there:
 
    ```
-   docker compose -f live/compose.yml up -d --build
+   docker compose up -d
    curl http://127.0.0.1:8090/api/live/health
    ```
 
@@ -39,7 +39,21 @@ Positions come from the clients and cannot be verified, so somebody could send m
    curl https://gw2rpc.info/api/live/players
    ```
 
-The website is deployed on its own and does not touch the container. To update the service, run `git pull` and the first command again.
+The website is deployed on its own and does not touch the container.
+
+## Updating
+
+GitHub builds and publishes the image `ghcr.io/n1tr0-5urf3r/gw2rpc-live` whenever the service changes on `master`. To install the latest version:
+
+```
+docker compose pull && docker compose up -d
+```
+
+A restart clears the map for about a minute, until the clients have sent new positions.
+
+Every version also has a tag like `sha-1a2b3c4`. To go back to one, write `LIVE_TAG=sha-1a2b3c4` into a file named `.env` next to `compose.yml` and run the command again.
+
+**After the very first publication,** the image is private. Make it public once under *Package settings > Change visibility* on GitHub, or the server cannot download it without logging in.
 
 ## Interface
 
@@ -68,4 +82,11 @@ cargo clippy --all-targets -- -D warnings
 cargo run
 ```
 
-`/map?demo` on the website shows made-up players and needs no service. New maps: run `tools/update-live-maps.sh`, then rebuild the container.
+To build the image locally, run this in the root of the repository:
+
+```
+docker build -f live/Dockerfile -t ghcr.io/n1tr0-5urf3r/gw2rpc-live:test .
+LIVE_TAG=test docker compose -f live/compose.yml up --pull never
+```
+
+`/map?demo` on the website shows made-up players and needs no service. New maps: run `tools/update-live-maps.sh`, and push the change.

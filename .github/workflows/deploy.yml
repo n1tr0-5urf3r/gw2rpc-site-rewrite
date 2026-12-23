@@ -19,27 +19,6 @@ jobs:
       - name: Check the site
         run: bash tools/check.sh
 
-  live:
-    name: Position service
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repo
-        uses: actions/checkout@v4
-
-      - name: Test
-        working-directory: live
-        run: |
-          cargo fmt --check
-          cargo clippy --locked --all-targets -- -D warnings
-          cargo test --locked
-
-      - name: Build and start the container
-        run: |
-          docker compose -f live/compose.yml up -d --build
-          for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8090/api/live/players && exit 0; sleep 1; done
-          docker compose -f live/compose.yml logs
-          exit 1
-
   deploy:
     needs: check
     # Other branches and pull requests are only checked.

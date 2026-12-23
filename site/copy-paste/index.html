@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+  Opened by the "Closest PoI" button on Discord and by raid announcements:
+  /copy-paste?chat_code=[&...]&name=<point of interest>&character=<character name>
+
+  A static page of its own, so that it works without server-side routing. It leaves out the
+  analytics script on purpose, because the address contains a player's name and position.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#14151f" />
+    <meta name="description" content="Copy the chat code of a point of interest in Guild Wars 2." />
+    <title>Copy chat code - GW2RPC (unofficial site)</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon-16x16.png" />
+    <link rel="stylesheet" href="/static/css/site.css" />
+    <meta property="og:title" content="Guild Wars 2 Discord Rich Presence Addon" />
+    <meta property="og:description" content="Copy the chat code of a point of interest in Guild Wars 2." />
+    <meta property="og:image" content="https://gw2rpc.info/static/img/logo.png" />
+    <style>
+      body { display: flex; flex-direction: column; min-height: 100vh; background: linear-gradient(rgb(20 21 31 / 0.55), var(--ink) 85%), var(--ink) url("/static/art/large/region_cantha.webp") center top / cover no-repeat; }
+      main { width: min(620px, 100% - 2 * var(--gutter)); margin: clamp(40px, 12vh, 130px) auto 32px; }
+      h1 { font-size: clamp(2.3rem, 8vw, 3.6rem); overflow-wrap: anywhere; }
+      section h2 { font-size: 1.6rem; }
+      p { margin-top: 8px; }
+      section { margin-top: 34px; }
+      .copy { display: flex; gap: 10px; margin-top: 12px; }
+      .copy code { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: rgb(20 21 31 / 0.85); font-size: 1.1rem; user-select: all; }
+      #status { min-height: 1.5em; }
+      .footer { margin-top: auto; }
+    </style>
+  </head>
+  <body class="subpage">
+    <header class="topbar">
+      <a class="brand" href="/"><img src="/static/img/logo.png" alt="" width="36" height="36" />GW2RPC</a>
+    </header>
+
+    <main>
+      <div id="found" hidden>
+        <h1 id="name">Point of interest</h1>
+        <p id="near"></p>
+
+        <section>
+          <h2>Go there</h2>
+          <p>Paste this into the chat in Guild Wars 2, send it and click the link.</p>
+          <div class="copy"><code id="chat-code"></code><button type="button" class="button" data-copy="chat-code">Copy</button></div>
+        </section>
+
+        <section id="whisper-section" hidden>
+          <h2>Send a whisper</h2>
+          <div class="copy"><code id="whisper"></code><button type="button" class="button" data-copy="whisper">Copy</button></div>
+        </section>
+      </div>
+
+      <div id="missing" hidden>
+        <h1>No chat code found</h1>
+        <p>This link is incomplete. Open it again from the button on a Discord status.</p>
+      </div>
+
+      <noscript><p>This page needs JavaScript to show the chat code.</p></noscript>
+      <p id="status" role="status"></p>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><a href="/">GW2RPC</a> shows your Guild Wars 2 status on Discord.</p>
+        <p>GW2RPC is an unofficial fan project and not affiliated with ArenaNet, NCSOFT or Discord. Artwork by ArenaNet, some of it from the <a href="https://wiki.guildwars2.com">Guild Wars 2 Wiki</a>.</p>
+        <p class="legal">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p>
+      </div>
+    </footer>
+
+    <script>
+      const byId = (id) => document.getElementById(id)
+      const params = new URLSearchParams(location.search)
+      const read = (key) => (params.get(key) || '').trim()
+
+      // Anyone can craft a link to this page, so only plausible values are shown, and only as text.
+      const chatCode = /^\[&[A-Za-z0-9+/]{4,200}={0,2}\]$/.test(read('chat_code')) ? read('chat_code') : ''
+      const character = /^[\p{L}\p{M} ]{3,30}$/u.test(read('character')) ? read('character') : ''
+      const name = read('name').slice(0, 100)
+
+      if (chatCode) {
+        byId('chat-code').textContent = chatCode
+        if (name) byId('name').textContent = name
+        if (character) {
+          byId('near').textContent = `The closest point of interest to ${character}`
+          byId('whisper').textContent = `/w ${character}`
+          byId('whisper-section').hidden = false
+        }
+      }
+
+      byId(chatCode ? 'found' : 'missing').hidden = false
+
+      let resetTimer
+      for (const button of document.querySelectorAll('[data-copy]')) {
+        button.addEventListener('click', async () => {
+          const source = byId(button.dataset.copy)
+          let copied = true
+
+          try {
+            await navigator.clipboard.writeText(source.textContent)
+          } catch {
+            copied = false
+            getSelection().selectAllChildren(source)
+          }
+
+          byId('status').textContent = copied ? `Copied: ${source.textContent}` : 'Could not copy. The text is selected, press Ctrl+C.'
+          clearTimeout(resetTimer)
+          resetTimer = setTimeout(() => { byId('status').textContent = '' }, 4000)
+        })
+      }
+    </script>
+  </body>
+</html>

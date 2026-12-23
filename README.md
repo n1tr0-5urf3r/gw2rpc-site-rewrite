@@ -1,58 +1,50 @@
 <div align="center">
-  <img src="./public/static/img/logo.png" alt="GW2RPC Logo" width="200"/>
+  <img src="./site/static/img/logo.png" alt="GW2RPC Logo" width="140"/>
 
-  <h2>GW2RPC Site Rewrite</h2>
+  <h1>gw2rpc.info</h1>
 
-  ![Language](https://img.shields.io/badge/lang-typescript-darkred)
-  ![Built with React](https://img.shields.io/badge/built%20with-react-orange)
-  ![Version](https://img.shields.io/badge/v-1.0.0-yellow)
-[![Build & Deploy](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/deploy.yml/badge.svg)](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/deploy.yml)
+[![Check & Deploy](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/deploy.yml/badge.svg)](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/deploy.yml)
 </div>
 
-## Overview
+The website of [GW2RPC](https://github.com/Maselkov/GW2RPC), which shows your Guild Wars 2 status on Discord, and the small API its clients use. It is plain HTML, CSS and JavaScript without a build step: the contents of `site` are served as they are.
 
-This repository contains a React + TypeScript + Vite rewrite of the GW2RPC website and lightweight API.
+## Structure
 
-GW2RPC itself is a Guild Wars 2 addon that enables Discord Rich Presence. It can display:
-- Character name and class (profession/elite spec)
-- Current map and time spent on the map
-- Mount and combat status, active commander tag
-- Optional details with an API key (e.g., region, guild tag)
-- Boss detection in raids, fractals, and strikes
-- Multiboxing support via unique Mumble IDs
-- Optional Discord webhook raid announcer
+| Path | Purpose |
+|---|---|
+| `site/index.html` | Home page |
+| `site/changelog` | All versions |
+| `site/copy-paste` | Opened by the "Closest PoI" button on Discord. Takes `chat_code`, `name` and `character` as query parameters |
+| `site/api/v2` | Registry of maps, bosses and specializations, latest version of the standalone client, support link. Hosted without the `.json` ending |
+| `site/static/img` | Images that clients and other pages link to. **Do not move or rename them** |
+| `site/static/art` | Small copies of the images of the Discord application, used by the status builder |
+| `tools/check.sh` | Checks required files, links and images |
+| `tools/update-art.sh` | Fetches new images and map names |
 
 ## Development
 
-Requirements: Node.js LTS and npm
+Serve the `site` folder with any web server, for example:
 
-Run locally:
-1. `npm install`
-2. `npm run dev`
+```
+python -m http.server --directory site
+```
 
-Build and preview:
-- `npm run build`
-- `npm run preview`
+Run the checks with `bash tools/check.sh`. GitHub runs them for every push, and deploys `master` if they pass.
 
-Notes:
-- Public assets are served from `/static/...` (files live in `public/static/...`).
-- Registry endpoints for the API are available in `public/api/...` and hosted at `api/v2/registry`.
-- `/copy-paste` is a static page (`public/copy-paste/index.html`). It is opened by the "Closest PoI" button on Discord and takes the query parameters `chat_code`, `name` and `character`.
+**New maps and bosses:** upload the image to the Discord application, add the entry to `site/api/v2/registry.json` and run `bash tools/update-art.sh`.
 
-## Contributing
+**New elite specializations:** also add `site/static/img/professions/prof_<name>.png` for raid announcements, and the name to the list at the top of `site/static/js/builder.js`.
 
-Contributions are welcome! Please keep changes focused and consistent with the existing structure and style.
+**New client versions:** add them to `site/changelog/index.html`. Only raise `site/api/v2/build.json` once the release is available, because the standalone client then tells everyone to update.
 
 ## Donate
 
 GW2RPC is free and maintained by volunteers. If you find it helpful, please consider supporting development:
 
-[![](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UEBHM63V547KN)
+[![Donate with PayPal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UEBHM63V547KN)
 
-Thank you for supporting GW2RPC!
+## Legal
 
-## Links
+This is an unofficial fan project and not affiliated with ArenaNet, NCSOFT or Discord. Artwork by ArenaNet, some of it from the [Guild Wars 2 Wiki](https://wiki.guildwars2.com).
 
-- GW2RPC (addon repository): https://github.com/Maselkov/GW2RPC
-- Hosted GW2RPC website: https://gw2rpc.info
-- Legacy flask-based website: https://github.com/n1tr0-5urf3r/gw2rpc-site
+© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.

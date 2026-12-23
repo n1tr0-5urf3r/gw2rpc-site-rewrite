@@ -143,7 +143,7 @@ main a:not(.button) { text-decoration-color: var(--accent-light); text-underline
 main a:not(.button):hover { color: var(--accent-light); }
 code { padding: 1px 5px; border-radius: 4px; background: rgb(236 233 226 / 0.1); font: 0.86em/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 :where(section) h2, .changelog h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
-section[id], span[id], .release { scroll-margin-top: 24px; }
+section[id], span[id], article[id], .release { scroll-margin-top: 24px; }
 
 .shows { padding: 40px 0 clamp(64px, 9vw, 120px); }
 .shows dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px 48px; margin: 34px 0; }

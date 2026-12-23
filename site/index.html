@@ -45,8 +45,8 @@
             <h1 id="title">Your Tyria, live on Discord</h1>
             <p>GW2RPC shows your friends where you are, what you play and which boss is giving you trouble. It updates by itself while you play.</p>
             <div class="actions">
-              <a class="button" href="https://github.com/Maselkov/GW2RPC/releases/latest/download/gw2rpc_installer.exe">Download for Windows</a>
-              <a class="button quiet" href="#install">For Blish HUD or Nexus</a>
+              <a class="button" href="#install">Get it for Blish HUD or Nexus</a>
+              <a class="button quiet" href="#standalone">Without an overlay</a>
             </div>
           </div>
 
@@ -142,23 +142,8 @@
 
           <div class="ways">
             <article>
-              <h3>Standalone client</h3>
-              <p>A small program in your system tray. It also follows you between several game windows if you are multiboxing.</p>
-              <div class="actions">
-                <a class="button" href="https://github.com/Maselkov/GW2RPC/releases/latest/download/gw2rpc_installer.exe">Download installer</a>
-                <a class="button quiet" href="https://github.com/Maselkov/GW2RPC/releases/latest/download/gw2rpc.zip">Download ZIP</a>
-              </div>
-              <ol>
-                <li>Run the installer.</li>
-                <li>Start <code>gw2rpc.exe</code> and keep it running while you play.</li>
-                <li>Optional: add your API key to <code>config.ini</code> to show your guild tag and region.</li>
-              </ol>
-              <p class="note">To start it together with the game, use <code>launch_gw2_with_rpc.exe</code> instead of your normal shortcut. It has to be in <code>GW2FOLDER\addons\gw2rpc</code>, where the installer already puts it. To start it with Windows, add <code>gw2rpc.exe</code> to your startup apps.</p>
-            </article>
-
-            <article>
               <h3>Blish HUD module</h3>
-              <p>The better choice if you already use <a href="https://blishhud.com">Blish HUD</a>. All settings are in the overlay, and friends get a button to copy the closest point of interest.</p>
+              <p>Runs in the overlay <a href="https://blishhud.com">Blish HUD</a>. All settings are right there, and friends get a button to copy the closest point of interest.</p>
               <div class="actions">
                 <a class="button" href="https://github.com/Maselkov/GW2RPC/releases?q=blishhud">Download module</a>
               </div>
@@ -173,16 +158,31 @@
 
             <article>
               <h3>Raidcore Nexus addon</h3>
-              <p>Runs inside the game if you use <a href="https://raidcore.gg/Nexus">Raidcore Nexus</a>. It can also show the size of your party or squad, and works on Linux.</p>
+              <p>Runs inside the game if you use <a href="https://raidcore.gg/Nexus">Raidcore Nexus</a>. It can also show the size of your party or squad, and should work on Linux as well.</p>
               <div class="actions">
-                <a class="button quiet" href="https://github.com/Maselkov/GW2RPC-Nexus/releases">Coming soon</a>
+                <a class="button" href="https://github.com/Maselkov/GW2RPC-Nexus/releases/latest/download/gw2rpc_nexus.dll">Download addon</a>
               </div>
               <ol>
                 <li>Move <code>gw2rpc_nexus.dll</code> to the <code>addons</code> folder of Guild Wars 2.</li>
                 <li>Open Nexus in the game and load <b>GW2RPC</b>.</li>
                 <li>Optional: enter your API key in the addon's options to show your guild tag and region.</li>
               </ol>
-              <p class="note">The first release is being prepared. The party and squad size needs the Nexus addon RealTime API. On Linux, Discord also needs a <a href="https://github.com/Maselkov/GW2RPC#linux">bridge</a>.</p>
+              <p class="note">Nexus updates the addon by itself. The party and squad size needs the Nexus addon RealTime API. On Linux, Discord also needs a <a href="https://github.com/Maselkov/GW2RPC#linux">bridge</a>.</p>
+            </article>
+
+            <article id="standalone">
+              <h3>Standalone client</h3>
+              <p>For playing without Blish HUD and Nexus: a small program in your system tray. It also follows you between several game windows if you are multiboxing.</p>
+              <div class="actions">
+                <a class="button quiet" href="https://github.com/Maselkov/GW2RPC/releases/latest/download/gw2rpc_installer.exe">Download installer</a>
+                <a class="button quiet" href="https://github.com/Maselkov/GW2RPC/releases/latest/download/gw2rpc.zip">Download ZIP</a>
+              </div>
+              <ol>
+                <li>Run the installer.</li>
+                <li>Start <code>gw2rpc.exe</code> and keep it running while you play.</li>
+                <li>Optional: add your API key to <code>config.ini</code> to show your guild tag and region.</li>
+              </ol>
+              <p class="note">To start it together with the game, use <code>launch_gw2_with_rpc.exe</code> instead of your normal shortcut. It has to be in <code>GW2FOLDER\addons\gw2rpc</code>, where the installer already puts it. To start it with Windows, add <code>gw2rpc.exe</code> to your startup apps.</p>
             </article>
           </div>
         </div>
@@ -301,8 +301,9 @@
       <section class="wrap closing">
         <div id="changelog">
           <h2>Latest news</h2>
+          <p><b>GW2RPC for Blish HUD and Raidcore Nexus</b> is here: the same status, but without an extra program.</p>
+          <p>All three versions let you appear on the <b><a href="/map/">live map</a></b>, if you want to.</p>
           <p><b>v3.0.0</b> of the standalone client is a complete rewrite that needs far less memory and processor time.</p>
-          <p>Client 3.0.0 and Blish HUD module 0.2.0 let you appear on the <b><a href="/map/">live map</a></b>, if you want to.</p>
           <p><a href="/changelog/">All changes since 2017</a></p>
         </div>
         <div id="contribute">

@@ -81,6 +81,9 @@ struct Position {
     mount: u8,
     #[serde(default)]
     commander: bool,
+    /// The character's name, if the player wants to be found.
+    #[serde(default)]
+    name: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -99,6 +102,13 @@ fn secret<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Secret, D::Error
     u128::from_str_radix(&text, 16).map(u128::to_be_bytes).map_err(de::Error::custom)
 }
 
+/// Follows the rules of the game for character names. This also keeps out links and markup, but it
+/// cannot tell whether somebody uses the name of another player.
+fn is_character_name(name: &str) -> bool {
+    (3..=19).contains(&name.chars().count())
+        && name.split(' ').all(|word| !word.is_empty() && word.chars().all(char::is_alphabetic))
+}
+
 async fn share(
     State(app): State<App>,
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
@@ -113,7 +123,12 @@ async fn share(
         return StatusCode::TOO_MANY_REQUESTS;
     }
 
-    if !app.maps.contains(position.map, position.x, position.y) || position.profession > 20 || position.mount > 50 {
+    let is_valid = app.maps.contains(position.map, position.x, position.y)
+        && position.profession <= 20
+        && position.mount <= 50
+        && position.name.as_deref().is_none_or(is_character_name);
+
+    if !is_valid {
         // Somebody who enters such a map must not stay visible at their last position.
         memory.store.remove(&position.id);
         return StatusCode::UNPROCESSABLE_ENTITY;
@@ -131,7 +146,7 @@ async fn share(
 
     let Ok(public_id) = getrandom::u32() else { return StatusCode::INTERNAL_SERVER_ERROR };
 
-    match memory.store.update(position.id, status, public_id, now) {
+    match memory.store.update(position.id, status, position.name, public_id, now) {
         Ok(()) => StatusCode::NO_CONTENT,
         Err(Rejection::TooSoon) => StatusCode::TOO_MANY_REQUESTS,
         Err(Rejection::Full) => StatusCode::SERVICE_UNAVAILABLE,
@@ -214,8 +229,20 @@ mod tests {
             (&json!(15), &json!(27), &json!(5), &json!(1))
         );
         assert_eq!(players["maps"]["15"], 1);
+        assert_eq!(player.get("n"), None);
         assert!(!players.to_string().contains(ID));
         assert!(!players.to_string().contains("192.0.2.1"));
+    }
+
+    #[tokio::test]
+    async fn shows_the_name_if_the_player_wants_that() {
+        for name in ["Nèevo", "Berthilde S M", "Logan Thackeray"] {
+            let app = App::new();
+            let mut body = position();
+            body["name"] = json!(name);
+            assert_eq!(send(&app, "POST", body.to_string(), "192.0.2.1").await, StatusCode::NO_CONTENT);
+            assert_eq!(visible(&app).await["players"][0]["n"], name);
+        }
     }
 
     #[tokio::test]
@@ -249,7 +276,14 @@ mod tests {
             ("x", json!(1e300)),
             ("x", json!(null)),
             ("profession", json!(200)),
-            ("name", json!("Logan")),
+            ("account", json!("Logan.1234")),
+            ("name", json!("")),
+            ("name", json!("Lo")),
+            ("name", json!("<b>Logan</b>")),
+            ("name", json!("gw2 com")),
+            ("name", json!("Logan  Thackeray")),
+            ("name", json!("Logan Thackeray the Third")),
+            ("name", json!("Logan\u{202e}")),
         ] {
             let mut body = position();
             body[field] = value;

@@ -46,24 +46,33 @@ const specOf = (player) => registry.elitespecs[player.s] ?? registry.professions
 function describe(player) {
   const box = document.createElement('div')
   const title = document.createElement('b')
-  title.textContent = specOf(player) ?? 'Player'
+  title.textContent = player.n ?? specOf(player) ?? 'Player'
   const mount = registry.mounts[player.r]
-  box.append(title, `${mount ? `on ${mount} ` : ''}in ${maps[player.m]?.name ?? "Tyria"}`)
+  if (player.n) box.append(title, `${specOf(player) ?? 'Player'} `)
+  else box.append(title)
+  box.append(`${mount ? `on ${mount} ` : ''}in ${maps[player.m]?.name ?? "Tyria"}`)
   if (player.c) box.append(document.createElement('br'), 'leading a squad')
   return box
 }
 
+/** Markers are only redrawn if this changes. */
+const lookOf = (player) => `${specOf(player)} ${player.c} ${player.n}`
+
 function createMarker(player) {
   const spec = specOf(player)
-  const tag = player.c ? `<img class="tag" src="${artUrl('commander_tag')}" alt="">` : ''
-  const icon = spec ? specImage(spec) : 'gw2rpclogo'
+  const image = (name, className = '') => Object.assign(new Image(), { src: artUrl(name), alt: '', className })
+  const content = document.createElement('div')
+  content.append(image(spec ? specImage(spec) : 'gw2rpclogo'))
+  if (player.c) content.append(image('commander_tag', 'tag'))
+  // Names come from other people, so they must never be handled as HTML.
+  if (player.n) content.append(Object.assign(document.createElement('span'), { className: 'name', textContent: player.n }))
   const marker = L.marker(toLatLng(player.x, player.y), {
-    icon: L.divIcon({ className: 'player', iconSize: [34, 34], html: `<div><img src="${artUrl(icon)}" alt="">${tag}</div>` }),
-    alt: spec ?? 'Player',
+    icon: L.divIcon({ className: 'player', iconSize: [34, 34], html: content }),
+    alt: player.n ?? spec ?? 'Player',
     zIndexOffset: player.c ? 1000 : 0,
   })
   marker.bindPopup(() => describe(marker.player), { offset: [0, -8] })
-  marker.look = `${spec} ${player.c}`
+  marker.look = lookOf(player)
   return marker
 }
 
@@ -74,7 +83,7 @@ function drawPlayers() {
 
   for (const [id, marker] of shown) {
     const player = visible.get(id)
-    if (player && marker.look === `${specOf(player)} ${player.c}`) continue
+    if (player && marker.look === lookOf(player)) continue
     marker.remove()
     shown.delete(id)
   }
@@ -133,10 +142,39 @@ function drawPanel() {
   }))
 }
 
+/** Lets "neevo" find "Nèevo". */
+const simplify = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
+function drawResults() {
+  const query = simplify(byId('search').value.trim())
+  const found = query ? current.players.filter(({ n }) => n && simplify(n).includes(query)).sort((a, b) => a.n.localeCompare(b.n)).slice(0, 8) : []
+
+  const items = found.map((player) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.append(Object.assign(document.createElement('b'), { textContent: player.n }), `${specOf(player) ?? 'Player'} in ${maps[player.m]?.name ?? 'Tyria'}`)
+    button.addEventListener('click', () => goTo(player.id))
+    const item = document.createElement('li')
+    item.append(button)
+    return item
+  })
+
+  if (query && !found.length) items.push(Object.assign(document.createElement('li'), { textContent: 'Nobody with this name is on the map. Players only appear here if they chose to show their name.' }))
+  byId('results').replaceChildren(...items)
+}
+
+function goTo(id) {
+  const player = current.players.find((candidate) => candidate.id === id)
+  if (!player) return
+  map.once('moveend', () => shown.get(id)?.openPopup())
+  map.flyTo(toLatLng(player.x, player.y), Math.max(map.getZoom(), 6), { duration: 1.2 })
+}
+
 async function update() {
   try {
     current = await load()
     drawPanel()
+    drawResults()
     draw()
   } catch (error) {
     console.error(error)
@@ -152,6 +190,7 @@ map.on('zoomend moveend', () => {
   draw()
 })
 
+byId('search').addEventListener('input', drawResults)
 byId('demo').hidden = !isDemo
 await update()
 setInterval(() => {

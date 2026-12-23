@@ -29,6 +29,9 @@ pub struct Status {
 }
 
 struct Player {
+    /// Only set if the player chose to show it. Not part of the history, so that it is always the
+    /// latest choice that counts.
+    name: Option<String>,
     /// Lets the map page follow a marker between two updates. Random, and new for each session.
     public_id: u32,
     last_seen: Instant,
@@ -58,6 +61,8 @@ pub struct Marker {
     s: u16,
     r: u8,
     c: u8,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    n: Option<String>,
 }
 
 #[derive(Debug, Default, PartialEq, Serialize)]
@@ -73,12 +78,20 @@ impl Store {
         self.players.contains_key(secret)
     }
 
-    pub fn update(&mut self, secret: Secret, status: Status, public_id: u32, now: Instant) -> Result<(), Rejection> {
+    pub fn update(
+        &mut self,
+        secret: Secret,
+        status: Status,
+        name: Option<String>,
+        public_id: u32,
+        now: Instant,
+    ) -> Result<(), Rejection> {
         if let Some(player) = self.players.get_mut(&secret) {
             if now.duration_since(player.last_seen) < MIN_INTERVAL {
                 return Err(Rejection::TooSoon);
             }
             player.last_seen = now;
+            player.name = name;
             player.history.push_back((now, status));
             player.forget_outdated(now);
             return Ok(());
@@ -88,7 +101,8 @@ impl Store {
             return Err(Rejection::Full);
         }
 
-        self.players.insert(secret, Player { public_id, last_seen: now, history: VecDeque::from([(now, status)]) });
+        self.players
+            .insert(secret, Player { name, public_id, last_seen: now, history: VecDeque::from([(now, status)]) });
         Ok(())
     }
 
@@ -120,6 +134,7 @@ impl Store {
                     s: status.specialization,
                     r: status.mount,
                     c: status.commander.into(),
+                    n: player.name.clone(),
                 });
             }
         }
@@ -169,7 +184,7 @@ mod tests {
 
         let walk = |steps: std::ops::RangeInclusive<u64>, store: &mut Store| {
             for step in steps {
-                store.update(ALICE, at(43000.0 + 480.0 * step as f64), 7, start + seconds(10 * step)).unwrap();
+                store.update(ALICE, at(43000.0 + 480.0 * step as f64), None, 7, start + seconds(10 * step)).unwrap();
             }
         };
 
@@ -183,9 +198,21 @@ mod tests {
     }
 
     #[test]
+    fn shows_a_name_only_as_long_as_the_player_wants() {
+        let (mut store, start) = (Store::default(), Instant::now());
+        let name = || Some("Logan Thackeray".to_owned());
+
+        store.update(ALICE, at(43000.0), name(), 7, start).unwrap();
+        assert_eq!(store.snapshot(start + DELAY).players[0].n, name());
+
+        store.update(ALICE, at(43000.0), None, 7, start + DELAY).unwrap();
+        assert_eq!(store.snapshot(start + DELAY).players[0].n, None);
+    }
+
+    #[test]
     fn rounds_positions() {
         let (mut store, start) = (Store::default(), Instant::now());
-        store.update(ALICE, at(43001.23), 7, start).unwrap();
+        store.update(ALICE, at(43001.23), None, 7, start).unwrap();
 
         let marker = &store.snapshot(start + DELAY).players[0];
         assert_eq!((marker.x % 48, marker.y % 48), (0, 0));
@@ -195,8 +222,8 @@ mod tests {
     #[test]
     fn leaving_removes_everything_at_once() {
         let (mut store, start) = (Store::default(), Instant::now());
-        store.update(ALICE, at(43000.0), 7, start).unwrap();
-        store.update(BOB, at(44000.0), 8, start).unwrap();
+        store.update(ALICE, at(43000.0), None, 7, start).unwrap();
+        store.update(BOB, at(44000.0), None, 8, start).unwrap();
         store.remove(&ALICE);
 
         let snapshot = store.snapshot(start + DELAY);
@@ -207,7 +234,7 @@ mod tests {
     #[test]
     fn forgets_inactive_players() {
         let (mut store, start) = (Store::default(), Instant::now());
-        store.update(ALICE, at(43000.0), 7, start).unwrap();
+        store.update(ALICE, at(43000.0), None, 7, start).unwrap();
 
         assert_eq!(store.snapshot(start + TIMEOUT - seconds(1)).players.len(), 1);
         assert!(store.snapshot(start + TIMEOUT).players.is_empty());
@@ -219,7 +246,7 @@ mod tests {
     fn keeps_no_history_beyond_the_delay() {
         let (mut store, start) = (Store::default(), Instant::now());
         for step in 0..500 {
-            store.update(ALICE, at(43000.0), 7, start + seconds(10 * step)).unwrap();
+            store.update(ALICE, at(43000.0), None, 7, start + seconds(10 * step)).unwrap();
         }
         assert!(store.players[&ALICE].history.len() <= 8);
     }
@@ -227,18 +254,18 @@ mod tests {
     #[test]
     fn rejects_updates_that_come_too_soon() {
         let (mut store, start) = (Store::default(), Instant::now());
-        store.update(ALICE, at(43000.0), 7, start).unwrap();
+        store.update(ALICE, at(43000.0), None, 7, start).unwrap();
 
-        assert_eq!(store.update(ALICE, at(43000.0), 7, start + seconds(3)), Err(Rejection::TooSoon));
-        assert_eq!(store.update(ALICE, at(43000.0), 7, start + seconds(10)), Ok(()));
+        assert_eq!(store.update(ALICE, at(43000.0), None, 7, start + seconds(3)), Err(Rejection::TooSoon));
+        assert_eq!(store.update(ALICE, at(43000.0), None, 7, start + seconds(10)), Ok(()));
     }
 
     #[test]
     fn limits_the_number_of_players() {
         let (mut store, start) = (Store::default(), Instant::now());
         for index in 0..MAX_PLAYERS as u128 {
-            store.update(index.to_be_bytes(), at(43000.0), index as u32, start).unwrap();
+            store.update(index.to_be_bytes(), at(43000.0), None, index as u32, start).unwrap();
         }
-        assert_eq!(store.update([0xff; 16], at(43000.0), 1, start), Err(Rejection::Full));
+        assert_eq!(store.update([0xff; 16], at(43000.0), None, 1, start), Err(Rejection::Full));
     }
 }

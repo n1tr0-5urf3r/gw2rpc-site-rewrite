@@ -1,6 +1,7 @@
 // Made-up players for /map?demo, in the same format that the position service uses.
 
 const PLAYERS = 600
+const NAMES = ['Nèevo', 'Logan Thackeray', 'Zojja', 'Rytlock Brimstone', 'Caithe', 'Eir Stegalkin', 'Marjory Delaqua', 'Kasmeer Meade', 'Taimi', 'Braham Eirsson', 'Rox Whetstone', 'Canach', 'Gorrik', 'Countess Anise', 'Trahearne', 'Phlunt', 'Queen Jennah', 'Almorra Soulkeeper', 'Zafirah', 'Aurene']
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
 
 export function createDemo(maps, registry) {
@@ -15,7 +16,7 @@ export function createDemo(maps, registry) {
     // Most players are somewhere in the middle, not at the borders.
     const between = (from, to) => from + (to - from) * (0.15 + 0.7 * Math.random())
     return {
-      player: { id, m: Number(m), x: between(west, east), y: between(north, south), p: 1, s: Number(pick(specs)), r: Math.random() < 0.6 ? Number(pick(mounts)) : 0, c: Math.random() < 0.04 ? 1 : 0 },
+      player: { id, m: Number(m), x: between(west, east), y: between(north, south), p: 1, s: Number(pick(specs)), r: Math.random() < 0.6 ? Number(pick(mounts)) : 0, c: Math.random() < 0.04 ? 1 : 0, ...(NAMES[id] && { n: NAMES[id] }) },
       direction: Math.random() * 2 * Math.PI,
     }
   })

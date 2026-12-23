@@ -15,6 +15,13 @@
 .panel details p { margin-top: 10px; }
 .panel .legal { font-size: 0.82rem; }
 
+#search { display: block; width: 100%; margin-top: 12px; padding: 7px 11px; }
+#results { margin: 6px 0 0; padding: 0; list-style: none; color: var(--text-soft); }
+#results:empty { display: none; }
+#results button { width: 100%; padding: 5px 8px; border: 0; border-radius: 5px; background: none; line-height: 1.2; text-align: left; cursor: pointer; }
+#results button:hover { background: rgb(236 233 226 / 0.12); }
+#results b { display: block; color: var(--text); }
+
 /* Number of players on a map, when zoomed out */
 .count { display: grid; place-items: center; border: 2px solid var(--text); border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 1rem; line-height: 1; box-shadow: 0 3px 12px rgb(0 0 0 / 0.55); }
 .count:hover { background: #6071ff; }
@@ -26,6 +33,8 @@
 .player > div { position: relative; width: 34px; height: 34px; padding: 4px; border: 2px solid var(--text); border-radius: 50%; background: var(--ink); box-shadow: 0 2px 8px rgb(0 0 0 / 0.6); }
 .player img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .player .tag { position: absolute; top: -13px; right: -11px; width: 21px; height: 21px; }
+
+.player .name { position: absolute; top: 100%; left: 50%; translate: -50% 3px; padding: 0 5px; border-radius: 4px; background: rgb(20 21 31 / 0.8); font: 500 0.9rem/1.35 "Alegreya Sans", sans-serif; white-space: nowrap; }
 
 .map-name { border: 0; background: none; box-shadow: none; color: #fff; font: 800 1.15rem/1 Alegreya, Georgia, serif; text-shadow: 0 0 4px #000, 0 1px 8px #000; white-space: nowrap; }
 .map-name::before { display: none; }

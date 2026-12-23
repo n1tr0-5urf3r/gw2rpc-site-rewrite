@@ -16,7 +16,8 @@ The website of [GW2RPC](https://github.com/Maselkov/GW2RPC), which shows your Gu
 | `site/changelog` | All versions |
 | `site/copy-paste` | Opened by the "Closest PoI" button on Discord. Takes `chat_code`, `name` and `character` as query parameters |
 | `site/map` | Live map. `/map?demo` shows made-up players |
-| `live` | [Position service](live/README.md) for the live map, runs separately on the server |
+| `live` | [Position service](live/README.md) for the live map |
+| `docker`, `compose.yml` | [Containers](DEPLOYMENT.md) for the website and the position service |
 | `site/api/v2` | Registry of maps, bosses and specializations, latest version of the standalone client, support link. Hosted without the `.json` ending |
 | `site/static/img` | Images that clients and other pages link to. **Do not move or rename them** |
 | `site/static/art` | Small copies of the images of the Discord application, used by the status builder |

@@ -30,6 +30,7 @@
       <nav aria-label="Main">
         <a href="#try">Try it</a>
         <a href="#install">Install</a>
+        <a href="/map/">Live map</a>
         <a href="#faq">FAQ</a>
         <a href="https://discord.gg/SSqkNrM">Support</a>
       </nav>
@@ -163,6 +164,26 @@
               <p class="note">Turn off the standalone client and the older Discord Rich Presence module first. They would compete for your status.</p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section class="live" id="live-map" aria-labelledby="live-title">
+        <div class="wrap">
+          <div>
+            <h2 id="live-title">See who else is out there</h2>
+            <p>The live map shows where GW2RPC players are exploring Tyria right now. Zoom in to see single players, or search for a friend who shows their name.</p>
+            <p>You only appear on it if you turn that on. Without that, nothing is sent. Your position is about a minute late, and WvW, PvP and instances are never shown.</p>
+            <div class="actions"><a class="button" href="/map/">Open the live map</a></div>
+          </div>
+          <figure>
+            <a href="/map/" aria-label="Open the live map">
+              <video id="map-clip" poster="/static/video/map.webp" width="960" height="600" muted loop playsinline preload="none">
+                <source src="/static/video/map.webm" type="video/webm" />
+                <source src="/static/video/map.mp4" type="video/mp4" />
+              </video>
+            </a>
+            <figcaption>Demo with made-up players</figcaption>
+          </figure>
         </div>
       </section>
 

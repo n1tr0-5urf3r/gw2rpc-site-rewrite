@@ -1,0 +1,34 @@
+# Runs gw2rpc.info: the website and the position service for the live map.
+# This file is all that the server needs.
+#
+#   docker compose pull && docker compose up -d
+#
+# To go back to an older version, put its tag into a file named .env next to this one, for
+# example SITE_TAG=sha-1a2b3c4 or LIVE_TAG=sha-1a2b3c4.
+name: gw2rpc
+
+x-common: &common
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 128m
+  pids_limit: 128
+  logging:
+    options:
+      max-size: 5m
+      max-file: "2"
+
+services:
+  site:
+    <<: *common
+    image: ghcr.io/n1tr0-5urf3r/gw2rpc-site:${SITE_TAG:-latest}
+    tmpfs: [/tmp]
+    ports:
+      # Only reachable from the server itself. The web server in front of it forwards
+      # everything for gw2rpc.info to it.
+      - "127.0.0.1:${PORT:-8080}:8080"
+
+  live:
+    <<: *common
+    image: ghcr.io/n1tr0-5urf3r/gw2rpc-live:${LIVE_TAG:-latest}

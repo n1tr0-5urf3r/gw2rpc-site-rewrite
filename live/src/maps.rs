@@ -11,6 +11,9 @@ struct Map {
     rect: [f64; 4],
 }
 
+/// Clients round positions before they send them, which can move them slightly beyond the border.
+const TOLERANCE: f64 = 48.0;
+
 pub struct Maps(HashMap<u32, Map>);
 
 impl Maps {
@@ -21,7 +24,7 @@ impl Maps {
     /// Whether sharing is allowed on this map and the position lies on it.
     pub fn contains(&self, map: u32, x: f64, y: f64) -> bool {
         self.0.get(&map).is_some_and(|Map { rect: [west, north, east, south] }| {
-            (*west..=*east).contains(&x) && (*north..=*south).contains(&y)
+            (west - TOLERANCE..=east + TOLERANCE).contains(&x) && (north - TOLERANCE..=south + TOLERANCE).contains(&y)
         })
     }
 }
@@ -35,6 +38,7 @@ mod tests {
         let maps = Maps::load();
 
         assert!(maps.contains(15, 44000.0, 29000.0), "Queensdale");
+        assert!(maps.contains(15, 42600.0, 30480.0), "rounded beyond the corner of Queensdale");
         assert!(!maps.contains(15, 10.0, 29000.0), "outside of Queensdale");
         assert!(!maps.contains(15, f64::NAN, 29000.0));
         assert!(!maps.contains(38, 10000.0, 14000.0), "Eternal Battlegrounds");

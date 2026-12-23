@@ -22,10 +22,14 @@
       <h1 id="map-title">Tyria, right now</h1>
       <p id="online" role="status">Looking for players</p>
       <p class="demo" id="demo" hidden>This is a demo. All players on it are made up.</p>
+      <div class="search">
+        <input type="search" id="search" placeholder="Find a character" aria-label="Find a character by name" autocomplete="off" spellcheck="false" />
+        <ul id="results" aria-live="polite"></ul>
+      </div>
       <ol id="busiest" aria-label="Busiest maps"></ol>
       <details>
         <summary>About this map</summary>
-        <p>It shows players who chose to share their position with GW2RPC. Positions are about a minute old and slightly rounded, and there are no names. World vs. World, PvP and instances are never shown.</p>
+        <p>It shows players who chose to share their position with GW2RPC. Positions are about a minute old and slightly rounded. Players are anonymous unless they also chose to show their character name. Names come from the players and are not verified. World vs. World, PvP and instances are never shown.</p>
         <p>Map by ArenaNet, loaded from their servers. Shown with <a href="https://leafletjs.com">Leaflet</a>.</p>
         <p class="legal">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p>
       </details>

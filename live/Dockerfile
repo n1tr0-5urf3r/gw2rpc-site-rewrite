@@ -9,6 +9,7 @@ RUN cargo build --release --locked
 
 # The program is linked statically and needs nothing else, not even a shell.
 FROM scratch
+LABEL org.opencontainers.image.source=https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite
 COPY --from=build /src/live/target/release/gw2rpc-live /gw2rpc-live
 USER 65534:65534
 ENV LISTEN=0.0.0.0:8090

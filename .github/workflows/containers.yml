@@ -1,0 +1,91 @@
+name: Containers
+
+# Tests the website and the position service for the live map, and publishes their images to
+# ghcr.io/<owner>/gw2rpc-site and gw2rpc-live. Only master is published.
+on:
+  push:
+    paths: ["site/**", "live/**", "docker/**", "tools/**", "compose.yml", ".dockerignore", ".github/workflows/containers.yml"]
+  pull_request:
+    paths: ["site/**", "live/**", "docker/**", "tools/**", "compose.yml", ".dockerignore", ".github/workflows/containers.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: containers-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+env:
+  REGISTRY: ghcr.io/${{ github.repository_owner }}
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Website
+        run: bash tools/check.sh
+      - name: Position service
+        working-directory: live
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+
+  images:
+    name: Build images
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build the website
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile
+          load: true
+          tags: ${{ env.REGISTRY }}/gw2rpc-site:test
+
+      - name: Build the position service
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: live/Dockerfile
+          load: true
+          tags: ${{ env.REGISTRY }}/gw2rpc-live:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Try them out together
+        env:
+          SITE_TAG: test
+          LIVE_TAG: test
+        run: bash tools/check-container.sh
+
+      - name: Log in to ghcr.io
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      # Publishes exactly what was tested.
+      - name: Publish
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        run: |
+          for name in gw2rpc-site gw2rpc-live; do
+            for tag in latest "sha-${GITHUB_SHA::7}"; do
+              docker tag "$REGISTRY/$name:test" "$REGISTRY/$name:$tag"
+              docker push "$REGISTRY/$name:$tag"
+            done
+          done

@@ -2,4 +2,5 @@
 !live/Cargo.toml
 !live/Cargo.lock
 !live/src
-!site/data/live-maps.json
+!site
+!docker/nginx.conf

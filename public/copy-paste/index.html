@@ -1,0 +1,179 @@
+<!doctype html>
+<!--
+  Opened by the "Closest PoI" button on Discord and by raid announcements:
+  /copy-paste?chat_code=[&...]&name=<point of interest>&character=<character name>
+
+  A static page of its own, so that it works without server-side routing. It leaves out the
+  analytics script on purpose, because the address contains a player's name and position.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#343A40" />
+    <meta name="description" content="Copy the chat code of a point of interest in Guild Wars 2." />
+    <title>Copy chat code - GW2RPC</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon-16x16.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <meta property="og:title" content="Guild Wars 2 Discord Rich Presence Addon" />
+    <meta property="og:description" content="Copy the chat code of a point of interest in Guild Wars 2." />
+    <meta property="og:image" content="https://gw2rpc.info/static/img/logo.png" />
+    <style>
+      /* Colors and surfaces follow src/theme.css. */
+      :root {
+        --accent: #5865f2;
+        --muted: #cfd3d7;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        color: #fff;
+        font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.65;
+        background:
+          radial-gradient(1200px 800px at 80% -10%, rgba(88, 101, 242, 0.15), transparent 50%),
+          radial-gradient(1000px 600px at -10% 20%, rgba(88, 101, 242, 0.12), transparent 55%),
+          #343a40;
+        background-attachment: fixed;
+      }
+      a { color: #c8ccff; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      nav {
+        padding: 10px 12px;
+        text-align: center;
+        background: linear-gradient(180deg, rgba(88, 101, 242, 0.85), rgba(88, 101, 242, 0.65));
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      nav a { display: inline-block; padding: 10px 14px; border-radius: 999px; color: #fff; }
+      nav a:hover { background: rgba(255, 255, 255, 0.12); text-decoration: none; }
+      main {
+        width: min(560px, 92%);
+        margin: 32px auto;
+        padding: 24px 22px 28px;
+        text-align: center;
+        background: rgba(60, 67, 75, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      }
+      h1 { margin: 8px 0 4px; font-size: 1.7rem; line-height: 1.2; overflow-wrap: anywhere; }
+      h2 { margin: 0 0 8px; font-size: 1.05rem; }
+      p { margin: 0 0 12px; color: var(--muted); }
+      section { margin-top: 24px; }
+      .copy { display: flex; gap: 10px; }
+      .copy code {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 12px;
+        font-size: 1.05rem;
+        text-align: left;
+        overflow-wrap: anywhere;
+        user-select: all;
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+      button {
+        flex: none;
+        min-width: 104px;
+        padding: 10px 16px;
+        font: inherit;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+        background: linear-gradient(180deg, var(--accent), #4755f0);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+      }
+      button:hover { filter: brightness(1.1); }
+      :focus-visible { outline: 3px solid #c8ccff; outline-offset: 2px; }
+      footer { margin-top: auto; padding: 16px 10px 24px; text-align: center; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <nav><a href="/">Home</a></nav>
+
+    <main>
+      <img src="/static/img/logo.png" alt="" width="64" height="64" />
+
+      <div id="found" hidden>
+        <h1 id="name">Point of interest</h1>
+        <p id="near"></p>
+
+        <section>
+          <h2>Go there</h2>
+          <p>Paste this into the chat in Guild Wars 2, send it and click the link.</p>
+          <div class="copy"><code id="chat-code"></code><button type="button" data-copy="chat-code">Copy</button></div>
+        </section>
+
+        <section id="whisper-section" hidden>
+          <h2>Send a whisper</h2>
+          <div class="copy"><code id="whisper"></code><button type="button" data-copy="whisper">Copy</button></div>
+        </section>
+      </div>
+
+      <div id="missing" hidden>
+        <h1>No chat code found</h1>
+        <p>This link is incomplete. Open it again from the button on a Discord status.</p>
+      </div>
+
+      <noscript><p>This page needs JavaScript to show the chat code.</p></noscript>
+    </main>
+
+    <p id="status" role="status" style="text-align: center; min-height: 1.65em"></p>
+
+    <footer><a href="https://github.com/Maselkov/GW2RPC">GW2RPC</a> shows your Guild Wars 2 status on Discord.</footer>
+
+    <script>
+      const byId = (id) => document.getElementById(id)
+      const params = new URLSearchParams(location.search)
+      const read = (key) => (params.get(key) || '').trim()
+
+      // Anyone can craft a link to this page, so only plausible values are shown, and only as text.
+      const chatCode = /^\[&[A-Za-z0-9+/]{4,200}={0,2}\]$/.test(read('chat_code')) ? read('chat_code') : ''
+      const character = /^[\p{L}\p{M} ]{3,30}$/u.test(read('character')) ? read('character') : ''
+      const name = read('name').slice(0, 100)
+
+      if (chatCode) {
+        byId('chat-code').textContent = chatCode
+        if (name) byId('name').textContent = name
+        if (character) {
+          byId('near').textContent = `The closest point of interest to ${character}`
+          byId('whisper').textContent = `/w ${character}`
+          byId('whisper-section').hidden = false
+        }
+      }
+
+      byId(chatCode ? 'found' : 'missing').hidden = false
+
+      let resetTimer
+      for (const button of document.querySelectorAll('[data-copy]')) {
+        button.addEventListener('click', async () => {
+          const source = byId(button.dataset.copy)
+          let copied = true
+
+          try {
+            await navigator.clipboard.writeText(source.textContent)
+          } catch {
+            copied = false
+            getSelection().selectAllChildren(source)
+          }
+
+          byId('status').textContent = copied ? `Copied: ${source.textContent}` : 'Could not copy. The text is selected, press Ctrl+C.'
+          clearTimeout(resetTimer)
+          resetTimer = setTimeout(() => { byId('status').textContent = '' }, 4000)
+        })
+      }
+    </script>
+  </body>
+</html>

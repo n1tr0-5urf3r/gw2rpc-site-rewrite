@@ -37,6 +37,7 @@ Build and preview:
 Notes:
 - Public assets are served from `/static/...` (files live in `public/static/...`).
 - Registry endpoints for the API are available in `public/api/...` and hosted at `api/v2/registry`.
+- `/copy-paste` is a static page (`public/copy-paste/index.html`). It is opened by the "Closest PoI" button on Discord and takes the query parameters `chat_code`, `name` and `character`.
 
 ## Contributing
 

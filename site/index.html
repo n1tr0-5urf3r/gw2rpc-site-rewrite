@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GW2RPC - Guild Wars 2 status for Discord (unofficial site)</title>
+    <meta name="description" content="Show your friends on Discord what you are up to in Guild Wars 2: your character, map, mount and the boss you are fighting." />
+    <meta name="theme-color" content="#14151f" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon-16x16.png" />
+    <meta property="og:title" content="GW2RPC - Guild Wars 2 status for Discord" />
+    <meta property="og:description" content="Show your friends on Discord what you are up to in Guild Wars 2." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gw2rpc.info/" />
+    <meta property="og:image" content="https://gw2rpc.info/static/img/logo.png" />
+    <link rel="preload" href="/static/fonts/alegreya-700-900-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/static/art/large/1330.webp" as="image" />
+    <link rel="stylesheet" href="/static/css/site.css" />
+    <script type="module" src="/static/js/hero.js"></script>
+    <script type="module" src="/static/js/builder.js"></script>
+    <script type="module" src="/static/js/video.js"></script>
+    <script defer src="https://analytics.ihlecloud.de/script.js" data-website-id="596c3d23-5423-4152-9550-02d0a205ea62" data-domains="gw2rpc.info"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <a class="brand" href="/"><img src="/static/img/logo.png" alt="" width="36" height="36" />GW2RPC</a>
+      <nav aria-label="Main">
+        <a href="#try">Try it</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://discord.gg/SSqkNrM">Support</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-art" id="hero-art" aria-hidden="true"><img src="/static/art/large/1330.webp" alt="" class="is-shown" /></div>
+
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1 id="title">Your Tyria, live on Discord</h1>
+            <p>GW2RPC shows your friends where you are, what you play and which boss is giving you trouble. It updates by itself while you play.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/Maselkov/GW2RPC/releases/latest/download/gw2rpc_installer.exe">Download for Windows</a>
+              <a class="button quiet" href="#install">Get the Blish HUD module</a>
+            </div>
+          </div>
+
+          <div class="hero-status">
+            <div id="hero-card"></div>
+          </div>
+
+          <div class="scenes">
+            <div id="scenes" role="group" aria-label="Example scenes"></div>
+            <button type="button" id="scenes-pause" aria-pressed="false">Pause</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="try" id="try" aria-labelledby="try-title">
+        <div class="try-art" id="try-art" aria-hidden="true"></div>
+        <div class="wrap">
+          <h2 id="try-title">See yourself on Discord</h2>
+          <p class="lead">Pick your character and an adventure. This is what your friends will see.</p>
+
+          <form class="builder" id="builder" autocomplete="off">
+            <div class="controls">
+              <div class="row">
+                <label class="field">Character name
+                  <input type="text" name="name" maxlength="19" value="Logan Thackeray" spellcheck="false" />
+                </label>
+                <label class="field tag">Guild tag
+                  <input type="text" name="tag" maxlength="4" value="SER" spellcheck="false" />
+                </label>
+              </div>
+
+              <fieldset>
+                <legend>Specialization <output id="spec-name"></output></legend>
+                <div class="specs" id="specs"></div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Adventure <output id="place-name"></output></legend>
+                <div class="place-tools">
+                  <div class="tabs" id="place-kinds"></div>
+                  <input type="search" id="place-search" placeholder="Search" aria-label="Search adventures" />
+                </div>
+                <div class="places" id="places"></div>
+              </fieldset>
+
+              <fieldset id="mount-field">
+                <legend>Mount</legend>
+                <div class="chips" id="mounts"></div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Extras</legend>
+                <div class="chips">
+                  <label class="chip"><input type="checkbox" name="commander" /><span>Commander tag</span></label>
+                  <label class="chip"><input type="checkbox" name="combat" /><span>In combat</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="preview">
+              <div id="builder-card" aria-live="polite"></div>
+              <button type="button" class="button quiet" id="surprise">Surprise me</button>
+            </div>
+          </form>
+          <noscript><p>The preview needs JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="wrap shows" aria-labelledby="shows-title">
+        <h2 id="shows-title">What it shows</h2>
+        <dl>
+          <div><dt>Your character</dt><dd>Name, race, profession or elite specialization, and your guild tag</dd></div>
+          <div><dt>Your map</dt><dd>With its own artwork and the time you have spent there. Hover over the image for the closest point of interest.</dd></div>
+          <div><dt>Your fights</dt><dd>The boss you are fighting in raids, fractals and strikes, with a timer, and whether you are in combat</dd></div>
+          <div><dt>Your mount</dt><dd>From raptor to siege turtle</dd></div>
+          <div><dt>Your squad</dt><dd>The commander tag while you are leading one</dd></div>
+          <div><dt>Your region</dt><dd>Europe or North America, if you add an API key</dd></div>
+        </dl>
+        <p>You decide what others see: guild tag, commander tag, mount and point of interest can each be turned off. Your status is available in English, German, French, Spanish and Brazilian Portuguese.</p>
+      </section>
+
+      <section class="install" id="install" aria-labelledby="install-title">
+        <span id="usage"></span>
+        <div class="wrap">
+          <h2 id="install-title">Two ways to get it</h2>
+          <p class="lead">Both show the same status, so pick one of them. You need the <a href="https://discord.com/download">Discord desktop app</a> for either.</p>
+
+          <div class="ways">
+            <article>
+              <h3>Standalone client</h3>
+              <p>A small program in your system tray. It also follows you between several game windows if you are multiboxing.</p>
+              <div class="actions">
+                <a class="button" href="https://github.com/Maselkov/GW2RPC/releases/latest/download/gw2rpc_installer.exe">Download installer</a>
+                <a class="button quiet" href="https://github.com/Maselkov/GW2RPC/releases/latest/download/gw2rpc.zip">Download ZIP</a>
+              </div>
+              <ol>
+                <li>Run the installer.</li>
+                <li>Start <code>gw2rpc.exe</code> and keep it running while you play.</li>
+                <li>Optional: add your API key to <code>config.ini</code> to show your guild tag and region.</li>
+              </ol>
+              <p class="note">To start it together with the game, use <code>launch_gw2_with_rpc.exe</code> instead of your normal shortcut. It has to be in <code>GW2FOLDER\addons\gw2rpc</code>, where the installer already puts it. To start it with Windows, add <code>gw2rpc.exe</code> to your startup apps.</p>
+            </article>
+
+            <article>
+              <h3>Blish HUD module</h3>
+              <p>The better choice if you already use <a href="https://blishhud.com">Blish HUD</a>. All settings are in the overlay, and friends get a button to copy the closest point of interest.</p>
+              <div class="actions">
+                <a class="button" href="https://github.com/Maselkov/GW2RPC/releases?q=blishhud">Download module</a>
+              </div>
+              <ol>
+                <li>Move <code>GW2RPC.BlishHud.bhm</code> to <code>Documents\Guild Wars 2\addons\blishhud\modules</code>. Do not unzip it.</li>
+                <li>Restart Blish HUD, open <b>Manage Modules</b> and select <b>GW2RPC</b>.</li>
+                <li>Optional: allow the API permissions to show your guild tag and region.</li>
+                <li>Click <b>Enable</b>.</li>
+              </ol>
+              <p class="note">Turn off the standalone client and the older Discord Rich Presence module first. They would compete for your status.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="announcer" id="announcer" aria-labelledby="announcer-title">
+        <img class="announcer-art" src="/static/art/large/dragonstorm.webp" alt="" loading="lazy" />
+        <div class="wrap">
+          <div>
+            <h2 id="announcer-title">Tag up, and your guild knows</h2>
+            <p>The raid announcer posts to your Discord server as soon as you become commander: where you are, the closest point of interest and the command to join you.</p>
+            <p>Create a <a href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks">Discord webhook</a> for your channel and add its address to the settings. Keep the address private, because anyone who has it can post to your channel.</p>
+          </div>
+          <img src="/static/img/announce_example.png" alt="Discord message: Nèevo tagged up in Seitung Province, with the command to join and the closest point of interest" width="490" height="246" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="seen" id="showcase" aria-labelledby="seen-title">
+        <div class="wrap">
+          <h2 id="seen-title">Seen in the wild</h2>
+          <p class="lead">Screenshots from the community, taken with the standalone client.</p>
+        </div>
+        <div class="gallery" tabindex="0" role="group" aria-label="Community screenshots">
+          <img src="/static/img/showcases/n1tr0_1.png" alt="Discord status: A commander fighting Deimos" width="300" height="390" loading="lazy" />
+          <img src="/static/img/showcases/n1tr0_2.png" alt="Discord status: On a raptor in Grothmar Valley" width="299" height="432" loading="lazy" />
+          <img src="/static/img/showcases/breaking_2.png" alt="Discord status: On a warclaw in Armistice Bastion" width="302" height="478" loading="lazy" />
+          <img src="/static/img/showcases/Trinterin_2.png" alt="Discord status: Fighting Arkk in Shattered Observatory" width="300" height="332" loading="lazy" />
+          <img src="/static/img/showcases/n1tr0_3.png" alt="Discord status: In Lion's Arch Aerodrome, in German" width="296" height="452" loading="lazy" />
+          <img src="/static/img/showcases/solomona18.png" alt="Discord status: A commander on a skyscale in Domain of Istan" width="300" height="372" loading="lazy" />
+          <img src="/static/img/showcases/breaking_1.png" alt="Discord status: In Eye of the North" width="302" height="481" loading="lazy" />
+          <img src="/static/img/showcases/tenn.png" alt="Discord status: In Obsidian Sanctum" width="300" height="471" loading="lazy" />
+          <img src="/static/img/showcases/Trinterin_1.png" alt="Discord status: In the fractal Urban Battleground" width="300" height="334" loading="lazy" />
+          <img src="/static/img/showcases/breaking_3.png" alt="Discord status: A commander on a warclaw in Alpine Borderlands" width="303" height="486" loading="lazy" />
+          <img src="/static/img/showcases/Trinterin_3.png" alt="Discord status: In Alpine Borderlands" width="295" height="373" loading="lazy" />
+        </div>
+        <div class="wrap">
+          <button type="button" class="video" id="video" data-video="ZQn2eZ1qRI0">
+            <img src="/static/art/large/1442.webp" alt="" loading="lazy" />
+            <span>Watch it live <small>Loads a video from YouTube</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions</h2>
+        <div>
+          <details>
+            <summary>Can I get banned for this?</summary>
+            <p>No. GW2RPC does not interact with the game. It only reads the data that the game itself offers through Mumble Link.</p>
+          </details>
+          <details>
+            <summary>Which permissions does my API key need?</summary>
+            <p><code>account</code> and <code>characters</code>, and for the standalone client also <code>builds</code>. You can create a key in <a href="https://account.arena.net/applications">your ArenaNet account</a>. GW2RPC works without one, but then it cannot show your guild tag and region.</p>
+          </details>
+          <details>
+            <summary>Can I use several API keys?</summary>
+            <p>Yes. In the standalone client, separate them with commas in <code>config.ini</code>. You do not need to restart it when you switch accounts. Blish HUD manages the keys for the module.</p>
+          </details>
+          <details>
+            <summary>Can I hide the point of interest?</summary>
+            <p>Yes, everywhere or only in World vs. World. The options are in <code>config.ini</code>, or in the module's settings in Blish HUD.</p>
+          </details>
+          <details>
+            <summary>How do I set up the raid announcer?</summary>
+            <p>Create a <a href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks">Discord webhook</a>. In the standalone client, enter its address in <code>config.ini</code> after <code>WebHook =</code> and make sure that <code>AnnounceRaid</code> is <code>True</code>. In Blish HUD, paste it into the module's settings. You can separate several addresses with commas.</p>
+          </details>
+          <details>
+            <summary>How do I turn the raid announcer off?</summary>
+            <p>Right-click the tray icon of the standalone client and click <b>Announce raids</b>. The entry only appears if you have set up a webhook. In Blish HUD, turn off <b>Announce when I tag up</b>.</p>
+          </details>
+          <details>
+            <summary>How do I set up multiboxing?</summary>
+            <p>Start each game with its own name after the <code>-mumble</code> parameter, which GW2Launcher can also do for you. The <a href="https://wiki.guildwars2.com/wiki/Command_line_arguments#-mumble_.3Cstring.3E">wiki</a> has the details. The standalone client then follows the window you are using. The Blish HUD module follows the game that Blish HUD is attached to.</p>
+          </details>
+          <details>
+            <summary>How can I use command line arguments with the launcher?</summary>
+            <p>Use a <code>Settings.json</code> file, as described in the <a href="https://wiki.guildwars2.com/wiki/Command_line_arguments#Using_Command-Line_Arguments">wiki</a>.</p>
+          </details>
+          <details>
+            <summary>Is GW2RPC open source?</summary>
+            <p>Yes. Both versions are <a href="https://github.com/Maselkov/GW2RPC">on GitHub</a>.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap closing">
+        <div id="changelog">
+          <h2>Latest news</h2>
+          <p><b>GW2RPC for Blish HUD</b> is here: the same status as before, now as a module for the overlay.</p>
+          <p><b>v2.55</b> of the standalone client added the elite specializations of Visions of Eternity.</p>
+          <p><a href="/changelog/">All changes since 2017</a></p>
+        </div>
+        <div id="contribute">
+          <h2>Keep it running</h2>
+          <p>GW2RPC is free and will stay free. Volunteers build it in their spare time, and donations help to pay for it.</p>
+          <p><a class="button" href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=UEBHM63V547KN">Donate with PayPal</a></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><a href="https://github.com/Maselkov/GW2RPC">GW2RPC</a> by Maselkov and N1tR0. <a href="https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite">Website</a> by N1tR0, based on the original by Penemue. Icons by Zebban. Translations by N1tR0 and Seshu (German), TheRaytheone (Spanish), z0n3g (French) and Komashi (Portuguese).</p>
+        <p>GW2RPC is an unofficial fan project and not affiliated with ArenaNet, NCSOFT or Discord. Artwork by ArenaNet, some of it from the <a href="https://wiki.guildwars2.com">Guild Wars 2 Wiki</a>.</p>
+        <p class="legal">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p>
+        <nav aria-label="More"><a href="/changelog/">Changelog</a> <a href="https://github.com/Maselkov/GW2RPC">GitHub</a> <a href="https://discord.gg/SSqkNrM">Support</a></nav>
+      </div>
+    </footer>
+  </body>
+</html>

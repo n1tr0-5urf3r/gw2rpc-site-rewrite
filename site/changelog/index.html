@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Changelog - GW2RPC (unofficial site)</title>
+    <meta name="description" content="All versions of GW2RPC, the Discord Rich Presence for Guild Wars 2." />
+    <meta name="theme-color" content="#14151f" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon-16x16.png" />
+    <link rel="stylesheet" href="/static/css/site.css" />
+    <script defer src="https://analytics.ihlecloud.de/script.js" data-website-id="596c3d23-5423-4152-9550-02d0a205ea62" data-domains="gw2rpc.info"></script>
+  </head>
+  <body class="subpage">
+    <header class="topbar">
+      <a class="brand" href="/"><img src="/static/img/logo.png" alt="" width="36" height="36" />GW2RPC</a>
+      <nav aria-label="Main">
+        <a href="/#install">Install</a>
+        <a href="/#faq">FAQ</a>
+        <a href="https://discord.gg/SSqkNrM">Support</a>
+      </nav>
+    </header>
+
+    <main class="wrap changelog">
+      <h1>Changelog</h1>
+      <p class="lead">New maps and bosses arrive through the web registry, so most of them need no update at all.</p>
+
+      <div class="releases">
+        <article class="release" id="blishhud-v0.1.1">
+          <h2>Blish HUD module 0.1.1</h2>
+          <p class="date">23 December 2026</p>
+          <ul>
+            <li>First release of GW2RPC as a <a href="https://blishhud.com">Blish HUD</a> module</li>
+            <li>All options are now in the settings of Blish HUD instead of <code>config.ini</code></li>
+            <li>The button to copy the closest point of interest is back</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v2.55">
+          <h2>v2.55</h2>
+          <p class="date">31 October 2025</p>
+          <ul>
+            <li>Add support for VoE elite specs. Races, professions, and elite specs are now moved to the GW2RPC API to facilitate future updates.</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v2.52">
+          <h2>v2.52</h2>
+          <p class="date">9 January 2023</p>
+          <ul>
+            <li>Fixed a crash if Discord is started after GW2RPC which only occurred occasionally</li>
+            <li>Fixed a crash if character and instance name exceed 128 bytes</li>
+            <li>Fixed a crash if Discord is started after GW2RPC</li>
+            <li>Updated dependencies</li>
+            <li>Updates Discord SDK lib</li>
+            <li>Updated translations</li>
+            <li>GW2RPC installer now autodetects install dir of GW2</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v2.51">
+          <h2>v2.51</h2>
+          <p class="date">4 July 2022</p>
+          <ul>
+            <li>Reduced CPU usage by a lot</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v2.5">
+          <h2>v2.5</h2>
+          <p class="date">1 July 2022</p>
+          <ul>
+            <li>Now displaying nearly in real-time</li>
+            <li>More performance through caching of many API calls</li>
+            <li>pt-br locale added (Thanks to Komashi)</li>
+            <li>Translations updated</li>
+            <li>All fractal bosses included (Thanks to Poiison)</li>
+            <li>Debugging mode added: Config flag <code>loglevel</code></li>
+            <li>Fixed a crash if config does not exist</li>
+            <li>Fixed a crash of malformed config files</li>
+            <li>Fixed a crash of different capitalization of Gw2-64.exe</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v2.35">
+          <h2>v2.35</h2>
+          <p class="date">5 March 2022</p>
+          <ul>
+            <li>Added Discord Webhook Raid Announcer</li>
+            <li>Fixed a crash when flying a jade bot</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v2.3">
+          <h2>v2.3</h2>
+          <p class="date">18 February 2022</p>
+          <ul>
+            <li>Multiboxing support: Every instance has to have an unique MumbleLink ID, which can be specified with the <code>-mumble</code> config parameter. This can also be activated in the settings of gw2launcher. (Thanks to writzx)</li>
+            <li>Return to "in character selection" if you log out from a character and remain in character selection. Previously this was stuck on displaying the last played character until you log in with another one. (Thanks to PR from BenLubar)</li>
+            <li>Display an emoji (⚔️) behind your character name if you are currently in combat in game.</li>
+            <li>Display currently used mount, can be deactivated in config file.</li>
+            <li>Display a button in Discord, which leads you to a website for easily copy-pasting the chat link of the closest point of interest next to you for others, as well as a whisper string. Can be deactivated in config file.</li>
+            <li>Display fractal (CM) boss images</li>
+            <li>Only one instance of <code>gw2rpc.exe</code> will be active at a time now. If you start it again and another instance is already running, it will terminate.</li>
+            <li>Fixed a crash with malformed json data</li>
+            <li>Fixed a crash when quickly switching between multiboxed instances (Thanks to Breaking)</li>
+            <li>Fixed a crash when connection to GW2 API or GW2RPC API could not be established due to client side limitations (proxy or firewall) (Thanks to TEnn)</li>
+            <li>Fixed a crash when GW2 crashes (Thanks to Rengo)</li>
+            <li>Fix timestamps / duration of fractal boss encounters (Thanks to Trinterin)</li>
+            <li>Fixed images for strike bosses (API)</li>
+            <li>Added images for Dragonfall, Dragonstorm, Cold War (API)</li>
+            <li>Updated translations</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v2.2">
+          <h2>v2.2</h2>
+          <p class="date">17 December 2021</p>
+          <ul>
+            <li>Added commander mode. Configurable in config</li>
+            <li>Reworked elite specializations: Will now display without an active GW2 API key</li>
+            <li>Added elite specs for EoD</li>
+            <li>Updated translations for raids and new elite specializations</li>
+            <li>Added missing images for some strike missions, W7 and EotN</li>
+            <li>Fixed a crash when using core professions</li>
+            <li>Fixed a rare crash when keeping GW2RPC open for a long time</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v2.11">
+          <h2>v2.11</h2>
+          <p class="date">8 June 2021</p>
+          <ul>
+            <li>Added localization for en, es, de, fr</li>
+            <li>Added fractal mode</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v2.0">
+          <h2>v2.0</h2>
+          <p class="date">11 July 2018</p>
+          <ul>
+            <li>Added raid mode</li>
+            <li>Added multi API key support by separating via comma</li>
+            <li>Added nearest point of interest display on map hover</li>
+            <li>Fixed status not properly clearing on exit</li>
+            <li>Fixed crashes</li>
+            <li>Update your config.ini to newest one!</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v1.2">
+          <h2>v1.2</h2>
+          <p class="date">14 January 2018</p>
+          <ul>
+            <li>Fixed all known crashes</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v1.1">
+          <h2>v1.1</h2>
+          <p class="date">29 December 2017</p>
+          <ul>
+            <li>Add a setting to display guild tag next to character name - DisplayGuildTag under [Settings] header in config.ini</li>
+            <li>Add a setting to automatically close the program when GW2 exits - CloseWithGw2 under [Settings] header in config.ini</li>
+            <li>Fix for crash on certain instances</li>
+            <li>Fix for not properly exiting on crash</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v1.0">
+          <h2>v1.0</h2>
+          <p class="date">19 December 2017</p>
+          <ul>
+            <li>First full release</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v0.4">
+          <h2>v0.4</h2>
+          <p class="date">17 December 2017</p>
+          <ul>
+            <li>Performance improvements</li>
+            <li>Region display (EU/NA) on hover</li>
+            <li>Expand context menu</li>
+            <li>Fix for status not updating under certain circumstances</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v0.3">
+          <h2>v0.3</h2>
+          <p class="date">14 December 2017</p>
+          <ul>
+            <li>Added automatic update checking. Does not auto update!</li>
+            <li>Improved logging of errors</li>
+            <li>Added regions (default images for instances)</li>
+            <li>A notification should GW2RPC crash</li>
+            <li>Also, all wintersday activities now have images</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v0.2">
+          <h2>v0.2</h2>
+          <p class="date">12 December 2017</p>
+          <ul>
+            <li>GW2RPC now resides in the system tray - there is no console window anymore.</li>
+            <li>With this update, there is a new .exe, called GW2_with_rpc.exe. This is a convenience script to launch both GW2 and RPC in one click</li>
+            <li>For it to work, it needs to be present in %GW2FOLDER%\addons\gw2rpc\ along with gw2rpc.exe.</li>
+            <li>You can replace your normal GW2 shortcut with it for easy launch by right-clicking → create shortcut.</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v0.1">
+          <h2>v0.1</h2>
+          <p class="date">5 December 2017</p>
+          <ul>
+            <li>New web registry - new maps can be added without needing to update the client</li>
+            <li>Which also means all raids have working images now</li>
+            <li>Fractal name display in FOTM (Thanks to QuitarHero)</li>
+            <li>Performance improvements</li>
+          </ul>
+        </article>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><a href="https://github.com/Maselkov/GW2RPC">GW2RPC</a> by Maselkov and N1tR0. <a href="https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite">Website</a> by N1tR0, based on the original by Penemue. Icons by Zebban. Translations by N1tR0 and Seshu (German), TheRaytheone (Spanish), z0n3g (French) and Komashi (Portuguese).</p>
+        <p>GW2RPC is an unofficial fan project and not affiliated with ArenaNet, NCSOFT or Discord. Artwork by ArenaNet, some of it from the <a href="https://wiki.guildwars2.com">Guild Wars 2 Wiki</a>.</p>
+        <p class="legal">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p>
+        <nav aria-label="More"><a href="/changelog/">Changelog</a> <a href="https://github.com/Maselkov/GW2RPC">GitHub</a> <a href="https://discord.gg/SSqkNrM">Support</a></nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,9 +1,10 @@
+| `tools/check-container.sh` | Tries out the containers || `tools/check-container.sh`, `tools/deploy.sh` | Try out the containers, and start them on the server |
 <div align="center">
   <img src="./site/static/img/logo.png" alt="GW2RPC Logo" width="140"/>
 
   <h1>gw2rpc.info</h1>
 
-[![Check & Deploy](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/deploy.yml/badge.svg)](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/deploy.yml)
+[![Containers](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/containers.yml/badge.svg)](https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite/actions/workflows/containers.yml)
 </div>
 
 The website of [GW2RPC](https://github.com/Maselkov/GW2RPC), which shows your Guild Wars 2 status on Discord, and the small API its clients use. It is plain HTML, CSS and JavaScript without a build step: the contents of `site` are served as they are.
@@ -15,11 +16,15 @@ The website of [GW2RPC](https://github.com/Maselkov/GW2RPC), which shows your Gu
 | `site/index.html` | Home page |
 | `site/changelog` | All versions |
 | `site/copy-paste` | Opened by the "Closest PoI" button on Discord. Takes `chat_code`, `name` and `character` as query parameters |
+| `site/map` | Live map. `/map?demo` shows made-up players |
+| `live` | [Position service](live/README.md) for the live map |
+| `docker`, `compose.yml` | [Containers](DEPLOYMENT.md) for the website and the position service |
 | `site/api/v2` | Registry of maps, bosses and specializations, latest version of the standalone client, support link. Hosted without the `.json` ending |
 | `site/static/img` | Images that clients and other pages link to. **Do not move or rename them** |
 | `site/static/art` | Small copies of the images of the Discord application, used by the status builder |
 | `tools/check.sh` | Checks required files, links and images |
 | `tools/update-art.sh` | Fetches new images and map names |
+| `tools/update-live-maps.sh` | Updates the maps on which positions can be shared |
 
 ## Development
 
@@ -29,13 +34,13 @@ Serve the `site` folder with any web server, for example:
 python -m http.server --directory site
 ```
 
-Run the checks with `bash tools/check.sh`. GitHub runs them for every push, and deploys `master` if they pass.
+Run the checks with `bash tools/check.sh`. GitHub runs them for every push, and [deploys](DEPLOYMENT.md) `master` if they pass.
 
 **New maps and bosses:** upload the image to the Discord application, add the entry to `site/api/v2/registry.json` and run `bash tools/update-art.sh`.
 
 **New elite specializations:** also add `site/static/img/professions/prof_<name>.png` for raid announcements, and the name to the list at the top of `site/static/js/builder.js`.
 
-**New client versions:** add them to `site/changelog/index.html`. Only raise `site/api/v2/build.json` once the release is available, because the standalone client then tells everyone to update.
+**New client versions:** add them to `site/changelog/index.html`. Only change `site/api/v2/build.json` once the release is available, because the standalone client then tells everyone to update. The client reads `version`, such as "3.0.0". Version 2.55 and older read `build`, a plain number that has to be above 2.55, such as 3.0.
 
 ## Donate
 

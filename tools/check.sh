@@ -8,7 +8,7 @@ fail() { echo "ERROR: $*" >&2; errors=$((errors + 1)); }
 
 # Used by GW2RPC clients, raid announcements, the button on Discord and the README on GitHub.
 required=(
-  api/v2/registry.json api/v2/build.json api/v2/support.json copy-paste/index.html
+  data/live-maps.json api/v2/registry.json api/v2/build.json api/v2/support.json copy-paste/index.html
   static/img/logo.png static/img/announce_example.png static/img/professions/commander_tag.png
   static/img/showcases/n1tr0_{1,2,3}.png
 )

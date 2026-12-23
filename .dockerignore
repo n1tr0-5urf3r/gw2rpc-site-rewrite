@@ -1,0 +1,6 @@
+*
+!live/Cargo.toml
+!live/Cargo.lock
+!live/src
+!site
+!docker/nginx.conf

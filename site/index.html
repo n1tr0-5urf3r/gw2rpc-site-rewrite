@@ -19,6 +19,7 @@
     <script type="module" src="/static/js/hero.js"></script>
     <script type="module" src="/static/js/builder.js"></script>
     <script type="module" src="/static/js/video.js"></script>
+    <script type="module" src="/static/js/gallery.js"></script>
     <script defer src="https://analytics.ihlecloud.de/script.js" data-website-id="596c3d23-5423-4152-9550-02d0a205ea62" data-domains="gw2rpc.info"></script>
   </head>
   <body>
@@ -29,6 +30,7 @@
       <nav aria-label="Main">
         <a href="#try">Try it</a>
         <a href="#install">Install</a>
+        <a href="/map/">Live map</a>
         <a href="#faq">FAQ</a>
         <a href="https://discord.gg/SSqkNrM">Support</a>
       </nav>
@@ -165,6 +167,26 @@
         </div>
       </section>
 
+      <section class="live" id="live-map" aria-labelledby="live-title">
+        <div class="wrap">
+          <div>
+            <h2 id="live-title">See who else is out there</h2>
+            <p>The live map shows where GW2RPC players are exploring Tyria right now. Zoom in to see single players, or search for a friend who shows their name.</p>
+            <p>You only appear on it if you turn that on. Without that, nothing is sent. Your in-game position is about a minute late, and WvW, PvP and instances are never shown.</p>
+            <div class="actions"><a class="button" href="/map/">Open the live map</a> <a class="button quiet" href="/privacy/#live-map">Privacy</a></div>
+          </div>
+          <figure>
+            <a href="/map/" aria-label="Open the live map">
+              <video id="map-clip" poster="/static/video/map.webp" width="960" height="600" muted loop playsinline preload="none">
+                <source src="/static/video/map.webm" type="video/webm" />
+                <source src="/static/video/map.mp4" type="video/mp4" />
+              </video>
+            </a>
+            <figcaption>Demo with made-up players</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section class="announcer" id="announcer" aria-labelledby="announcer-title">
         <img class="announcer-art" src="/static/art/large/dragonstorm.webp" alt="" loading="lazy" />
         <div class="wrap">
@@ -180,27 +202,37 @@
       <section class="seen" id="showcase" aria-labelledby="seen-title">
         <div class="wrap">
           <h2 id="seen-title">Seen in the wild</h2>
-          <p class="lead">Screenshots from the community, taken with the standalone client.</p>
+          <p class="lead">Real players, real statuses. Click one to see the whole profile.</p>
+
+          <ul class="wall" id="wall">
+            <li class="wide">
+              <button type="button" class="video" id="video" data-video="ZQn2eZ1qRI0">
+                <img src="/static/art/large/1442.webp" alt="" loading="lazy" />
+                <span>Watch it live <small>Loads a video from YouTube</small></span>
+              </button>
+            </li>
+            <li><button type="button" class="shot has-one-button" aria-label="Enlarge: A commander fighting Deimos"><img src="/static/img/showcases/n1tr0_1.png" alt="Discord status: A commander fighting Deimos" width="300" height="390" loading="lazy" /></button></li>
+            <li><button type="button" class="shot" aria-label="Enlarge: On a raptor in Grothmar Valley"><img src="/static/img/showcases/n1tr0_2.png" alt="Discord status: On a raptor in Grothmar Valley" width="299" height="432" loading="lazy" /></button></li>
+            <li><button type="button" class="shot" aria-label="Enlarge: On a warclaw in Armistice Bastion"><img src="/static/img/showcases/breaking_2.png" alt="Discord status: On a warclaw in Armistice Bastion" width="302" height="478" loading="lazy" /></button></li>
+            <li><button type="button" class="shot has-one-button" aria-label="Enlarge: Fighting Arkk in Shattered Observatory"><img src="/static/img/showcases/Trinterin_2.png" alt="Discord status: Fighting Arkk in Shattered Observatory" width="300" height="332" loading="lazy" /></button></li>
+            <li><button type="button" class="shot" aria-label="Enlarge: In Lion's Arch Aerodrome, in German"><img src="/static/img/showcases/n1tr0_3.png" alt="Discord status: In Lion's Arch Aerodrome, in German" width="296" height="452" loading="lazy" /></button></li>
+            <li><button type="button" class="shot" aria-label="Enlarge: A commander on a skyscale in Domain of Istan"><img src="/static/img/showcases/solomona18.png" alt="Discord status: A commander on a skyscale in Domain of Istan" width="300" height="372" loading="lazy" /></button></li>
+            <li><button type="button" class="shot" aria-label="Enlarge: In Eye of the North"><img src="/static/img/showcases/breaking_1.png" alt="Discord status: In Eye of the North" width="302" height="481" loading="lazy" /></button></li>
+            <li><button type="button" class="shot" aria-label="Enlarge: In Obsidian Sanctum"><img src="/static/img/showcases/tenn.png" alt="Discord status: In Obsidian Sanctum" width="300" height="471" loading="lazy" /></button></li>
+            <li><button type="button" class="shot has-one-button" aria-label="Enlarge: In the fractal Urban Battleground"><img src="/static/img/showcases/Trinterin_1.png" alt="Discord status: In the fractal Urban Battleground" width="300" height="334" loading="lazy" /></button></li>
+            <li><button type="button" class="shot" aria-label="Enlarge: A commander on a warclaw in Alpine Borderlands"><img src="/static/img/showcases/breaking_3.png" alt="Discord status: A commander on a warclaw in Alpine Borderlands" width="303" height="486" loading="lazy" /></button></li>
+            <li><button type="button" class="shot" aria-label="Enlarge: In Alpine Borderlands"><img src="/static/img/showcases/Trinterin_3.png" alt="Discord status: In Alpine Borderlands" width="295" height="373" loading="lazy" /></button></li>
+            <li><a class="yours" href="https://discord.gg/SSqkNrM"><b>Yours could be here</b> Share a screenshot on our Discord</a></li>
+          </ul>
+          <button type="button" class="button quiet" id="wall-more">Show all screenshots</button>
         </div>
-        <div class="gallery" tabindex="0" role="group" aria-label="Community screenshots">
-          <img src="/static/img/showcases/n1tr0_1.png" alt="Discord status: A commander fighting Deimos" width="300" height="390" loading="lazy" />
-          <img src="/static/img/showcases/n1tr0_2.png" alt="Discord status: On a raptor in Grothmar Valley" width="299" height="432" loading="lazy" />
-          <img src="/static/img/showcases/breaking_2.png" alt="Discord status: On a warclaw in Armistice Bastion" width="302" height="478" loading="lazy" />
-          <img src="/static/img/showcases/Trinterin_2.png" alt="Discord status: Fighting Arkk in Shattered Observatory" width="300" height="332" loading="lazy" />
-          <img src="/static/img/showcases/n1tr0_3.png" alt="Discord status: In Lion's Arch Aerodrome, in German" width="296" height="452" loading="lazy" />
-          <img src="/static/img/showcases/solomona18.png" alt="Discord status: A commander on a skyscale in Domain of Istan" width="300" height="372" loading="lazy" />
-          <img src="/static/img/showcases/breaking_1.png" alt="Discord status: In Eye of the North" width="302" height="481" loading="lazy" />
-          <img src="/static/img/showcases/tenn.png" alt="Discord status: In Obsidian Sanctum" width="300" height="471" loading="lazy" />
-          <img src="/static/img/showcases/Trinterin_1.png" alt="Discord status: In the fractal Urban Battleground" width="300" height="334" loading="lazy" />
-          <img src="/static/img/showcases/breaking_3.png" alt="Discord status: A commander on a warclaw in Alpine Borderlands" width="303" height="486" loading="lazy" />
-          <img src="/static/img/showcases/Trinterin_3.png" alt="Discord status: In Alpine Borderlands" width="295" height="373" loading="lazy" />
-        </div>
-        <div class="wrap">
-          <button type="button" class="video" id="video" data-video="ZQn2eZ1qRI0">
-            <img src="/static/art/large/1442.webp" alt="" loading="lazy" />
-            <span>Watch it live <small>Loads a video from YouTube</small></span>
-          </button>
-        </div>
+
+        <dialog id="viewer" aria-label="Community screenshot">
+          <button type="button" class="viewer-step" data-step="-1" aria-label="Previous">‹</button>
+          <figure><img alt="" /><figcaption></figcaption></figure>
+          <button type="button" class="viewer-step" data-step="1" aria-label="Next">›</button>
+          <form method="dialog"><button class="viewer-close" aria-label="Close">×</button></form>
+        </dialog>
       </section>
 
       <section class="wrap faq" id="faq" aria-labelledby="faq-title">
@@ -266,7 +298,7 @@
         <p><a href="https://github.com/Maselkov/GW2RPC">GW2RPC</a> by Maselkov and N1tR0. <a href="https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite">Website</a> by N1tR0, based on the original by Penemue. Icons by Zebban. Translations by N1tR0 and Seshu (German), TheRaytheone (Spanish), z0n3g (French) and Komashi (Portuguese).</p>
         <p>GW2RPC is an unofficial fan project and not affiliated with ArenaNet, NCSOFT or Discord. Artwork by ArenaNet, some of it from the <a href="https://wiki.guildwars2.com">Guild Wars 2 Wiki</a>.</p>
         <p class="legal">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p>
-        <nav aria-label="More"><a href="/changelog/">Changelog</a> <a href="https://github.com/Maselkov/GW2RPC">GitHub</a> <a href="https://discord.gg/SSqkNrM">Support</a></nav>
+        <nav aria-label="More"><a href="/changelog/">Changelog</a> <a href="/privacy/">Privacy</a> <a href="https://github.com/Maselkov/GW2RPC">GitHub</a> <a href="https://discord.gg/SSqkNrM">Support</a></nav>
       </div>
     </footer>
   </body>

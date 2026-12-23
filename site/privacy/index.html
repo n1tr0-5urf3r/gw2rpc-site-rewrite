@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy - GW2RPC (unofficial site)</title>
+    <meta name="description" content="What happens to your data on gw2rpc.info and in GW2RPC." />
+    <meta name="theme-color" content="#14151f" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon-16x16.png" />
+    <link rel="stylesheet" href="/static/css/site.css" />
+    <script defer src="https://analytics.ihlecloud.de/script.js" data-website-id="596c3d23-5423-4152-9550-02d0a205ea62" data-domains="gw2rpc.info"></script>
+  </head>
+  <body class="subpage">
+    <header class="topbar">
+      <a class="brand" href="/"><img src="/static/img/logo.png" alt="" width="36" height="36" />GW2RPC</a>
+      <nav aria-label="Main">
+        <a href="/#install">Install</a>
+        <a href="/#faq">FAQ</a>
+        <a href="https://discord.gg/SSqkNrM">Support</a>
+      </nav>
+    </header>
+
+    <main class="wrap prose">
+      <h1>Privacy</h1>
+      <p class="lead">What happens to your data on gw2rpc.info and in GW2RPC. In short: no ads, no cookies, no selling of data, and your in-game position is only shared if you turn that on.</p>
+
+      <h2>Who runs this</h2>
+      <p>GW2RPC is a free fan project. This website and its server are run by N1tR0. For questions, or if you want to see, correct or delete your data, contact us on our <a href="https://discord.gg/SSqkNrM">Discord server</a>.</p>
+
+      <h2 id="live-map">Live map</h2>
+      <p>The live map shows where your <b>character is in the game</b>. It has nothing to do with where you really are, which GW2RPC neither knows nor asks for.</p>
+      <p>It is <b>off by default</b>. As long as you do not turn it on in your client, it sends nothing. If you do, this happens based on your consent:</p>
+      <ul>
+        <li><b>What is sent:</b> every 10 seconds, the position of your character in the game, rounded to about 30 metres in the game world, the map, your profession and specialization, your mount and whether you are a commander. Also a random number that is new each time you start sharing.</li>
+        <li><b>Your character name</b> is only sent if you turn that on as well. Your account name, guild and API key are never sent.</li>
+        <li><b>What others see:</b> everybody can see these details on the <a href="/map/">map</a>, about a minute late. The random number is not shown.</li>
+        <li><b>How long it is kept:</b> only in the memory of the server, until you stop sharing, but at most 90 seconds after your last update. Nothing is stored, and there is no history.</li>
+        <li><b>Your IP address</b> is used for one minute to limit the number of requests. It is not connected to your in-game position and not written to a log. If our firewall blocks a request, it logs the address, but not the in-game position or name.</li>
+      </ul>
+      <p>You can turn it off at any time in the settings of the Blish HUD module or the Nexus addon, or in the tray menu of the standalone client. You then disappear from the map right away. In-game positions are never sent from World vs. World, PvP, instances or guild halls.</p>
+
+      <h2>When you visit this website</h2>
+      <ul>
+        <li><b>Server logs:</b> the server notes your IP address, the time, the requested page, the page you came from and your browser. We need this to keep the server secure and running, and delete it after 14 days. Requests to the live map and to the page for copying chat codes are left out, because they belong to in-game positions and names of characters.</li>
+        <li><b>Statistics:</b> we count visits with Umami, which we run ourselves, to see which pages are used. It sets no cookies, and nobody else gets the numbers. It is not active on the live map and the page for copying chat codes.</li>
+        <li><b>Map images:</b> the live map loads its images from ArenaNet. Your browser sends them your IP address.</li>
+        <li><b>Video:</b> the video on the home page comes from YouTube, which belongs to Google. Nothing is loaded from there until you click on it.</li>
+        <li><b>Links</b> to PayPal, Discord, GitHub and others lead to websites with their own rules.</li>
+      </ul>
+
+      <h2>When you use GW2RPC</h2>
+      <ul>
+        <li><b>This server:</b> the client loads the list of maps and bosses from here when it starts, and the standalone client also checks for updates. To count users and find problems, we store the time, your IP address and the version of the client in our statistics.</li>
+        <li><b>Discord:</b> your status goes directly from your computer to your Discord app, not through us. What you share there is up to your settings in GW2RPC.</li>
+        <li><b>ArenaNet:</b> the client asks the Guild Wars 2 API for maps and, with your API key, for your guild and region. This does not go through us either, and we never get your API key.</li>
+        <li><b>Raid announcer:</b> if you set up a webhook, your client posts to it directly. The message contains your character name and map.</li>
+        <li><b>The button on your status:</b> its link contains the name of your character and the closest point of interest. Everybody who can see your status can see it. You can turn the button off.</li>
+      </ul>
+
+      <h2>Your rights</h2>
+      <p>You can ask us which data we have about you, and have it corrected or deleted. You can object to its use, and withdraw your consent to the live map at any time by turning it off. You can also complain to a data protection authority. We usually cannot tell which data belongs to you, so we may need details such as your IP address and the time.</p>
+
+      <p class="date">Last changed on 23 December 2026</p>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><a href="https://github.com/Maselkov/GW2RPC">GW2RPC</a> by Maselkov and N1tR0. <a href="https://github.com/n1tr0-5urf3r/gw2rpc-site-rewrite">Website</a> by N1tR0, based on the original by Penemue. Icons by Zebban. Translations by N1tR0 and Seshu (German), TheRaytheone (Spanish), z0n3g (French) and Komashi (Portuguese).</p>
+        <p>GW2RPC is an unofficial fan project and not affiliated with ArenaNet, NCSOFT or Discord. Artwork by ArenaNet, some of it from the <a href="https://wiki.guildwars2.com">Guild Wars 2 Wiki</a>.</p>
+        <p class="legal">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p>
+        <nav aria-label="More"><a href="/changelog/">Changelog</a> <a href="/privacy/">Privacy</a> <a href="https://github.com/Maselkov/GW2RPC">GitHub</a> <a href="https://discord.gg/SSqkNrM">Support</a></nav>
+      </div>
+    </footer>
+  </body>
+</html>

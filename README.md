@@ -40,6 +40,8 @@ Run the checks with `bash tools/check.sh`. GitHub runs them for every push, and 
 
 **New elite specializations:** also add `site/static/img/professions/prof_<name>.png` for raid announcements, and the name to the list at the top of `site/static/js/builder.js`.
 
+**New versions of the Blish HUD module or the Nexus addon:** add them to `site/changelog/index.html`, and change the version in their download links in `site/index.html`. GitHub only has a link to the latest version for the standalone client.
+
 **New client versions:** add them to `site/changelog/index.html`. Only change `site/api/v2/build.json` once the release is available, because the standalone client then tells everyone to update. The client reads `version`, such as "3.0.0". Version 2.55 and older read `build`, a plain number that has to be above 2.55, such as 3.0.
 
 ## Donate

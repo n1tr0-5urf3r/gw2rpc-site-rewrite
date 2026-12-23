@@ -82,4 +82,4 @@ Changes to `compose.yml` and `docker/gw2rpc-deploy` are the exception. Install t
 
 Every version also has a tag like `sha-1a2b3c4`. To go back to one, write `SITE_TAG=sha-1a2b3c4` or `LIVE_TAG=sha-1a2b3c4` into `/opt/gw2rpc/.env` on the server and run `sudo docker compose up -d` in that folder. Later deployments keep that version until you remove the line. If the images are private on GitHub, make them public under *Package settings > Change visibility* first, or log in with `docker login ghcr.io`.
 
-A restart of `live` clears the live map for about a minute, until the clients have sent new positions.
+A restart of `live` clears the live map for about half a minute, until the clients have sent new positions.

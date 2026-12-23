@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::time::{Duration, Instant};
 
 /// How late positions are shown, so that nobody can be followed in real time.
-pub const DELAY: Duration = Duration::from_secs(60);
+pub const DELAY: Duration = Duration::from_secs(30);
 /// How long a player stays without sending anything.
 pub const TIMEOUT: Duration = Duration::from_secs(90);
 /// Clients send every 10 seconds. Some tolerance allows for unsteady connections.
@@ -188,13 +188,13 @@ mod tests {
             }
         };
 
-        walk(0..=5, &mut store);
-        assert!(store.snapshot(start + seconds(59)).players.is_empty());
-        assert_eq!(store.snapshot(start + seconds(60)).players[0].x, round(43000.0));
+        walk(0..=2, &mut store);
+        assert!(store.snapshot(start + seconds(29)).players.is_empty());
+        assert_eq!(store.snapshot(start + seconds(30)).players[0].x, round(43000.0));
 
-        walk(6..=7, &mut store);
-        assert_eq!(store.snapshot(start + seconds(75)).players[0].x, round(43480.0));
-        assert_eq!(store.snapshot(start + seconds(75)).maps[&15], 1);
+        walk(3..=4, &mut store);
+        assert_eq!(store.snapshot(start + seconds(45)).players[0].x, round(43480.0));
+        assert_eq!(store.snapshot(start + seconds(45)).maps[&15], 1);
     }
 
     #[test]
@@ -248,7 +248,7 @@ mod tests {
         for step in 0..500 {
             store.update(ALICE, at(43000.0), None, 7, start + seconds(10 * step)).unwrap();
         }
-        assert!(store.players[&ALICE].history.len() <= 8);
+        assert!(store.players[&ALICE].history.len() <= 5);
     }
 
     #[test]

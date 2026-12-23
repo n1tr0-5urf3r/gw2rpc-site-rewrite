@@ -34,6 +34,6 @@ export function createDemo(maps, registry) {
       else walker.direction += Math.PI
       counts[player.m] = (counts[player.m] ?? 0) + 1
     }
-    return { delay: 60, players: players.map(({ player }) => player), maps: counts }
+    return { delay: 30, players: players.map(({ player }) => player), maps: counts }
   }
 }

@@ -5,7 +5,7 @@ Collects the in-game positions of players who share them and hands them to <http
 ## Privacy
 
 - Positions are kept in memory only. Nothing about players is stored or logged, and a restart clears everything.
-- Others see a position 60 seconds late and rounded to about 30 metres. The service itself keeps no more than it needs for that delay.
+- Others see a position 30 seconds late and rounded to about 30 metres. The service itself keeps no more than it needs for that delay.
 - Players who send nothing for 90 seconds, leave, or enter a map that is not on the list disappear at once.
 - Only open world maps and cities are accepted (`site/data/live-maps.json`). WvW, PvP, instances and guild halls are not.
 - The name of a character is only sent and shown if the player turned that on as well. It has to follow the rules of the game for names, but nobody checks whether it is really theirs.

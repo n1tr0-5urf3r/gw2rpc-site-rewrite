@@ -84,7 +84,7 @@ function drawPlayers() {
   for (const [id, marker] of shown) {
     const player = visible.get(id)
     if (player && marker.look === lookOf(player)) continue
-    marker.remove()
+    markers.removeLayer(marker) // Not marker.remove(), which leaves it in the group. It would be back after zooming.
     shown.delete(id)
   }
 

@@ -130,7 +130,7 @@ function draw() {
 
 function drawPanel() {
   const total = current.players.length
-  byId('online').textContent = total === 0 ? 'Nobody is sharing their position at the moment.' : `${total.toLocaleString('en')} ${total === 1 ? 'player is' : 'players are'} exploring`
+  byId('online').textContent = total === 0 ? 'Nobody is sharing their in-game position at the moment.' : `${total.toLocaleString('en')} ${total === 1 ? 'player is' : 'players are'} exploring`
   byId('busiest').replaceChildren(...Object.entries(current.maps).filter(([id]) => maps[id]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id, count]) => {
     const button = document.createElement('button')
     button.type = 'button'

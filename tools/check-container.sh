@@ -22,6 +22,7 @@ json=(-H 'Content-Type: application/json')
 
 expect 200 text/html /
 expect 200 text/html /changelog/
+expect 200 text/html /privacy/
 expect 301 text/html '/copy-paste?chat_code=x'
 expect 200 text/html '/copy-paste?chat_code=x' -L
 expect 200 text/html /map/

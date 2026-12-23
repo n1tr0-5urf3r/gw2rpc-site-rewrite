@@ -1,6 +1,6 @@
 # Position service for the live map
 
-Collects the positions of players who share them and hands them to <https://gw2rpc.info/map>. Written in Rust, runs as a small Docker container.
+Collects the in-game positions of players who share them and hands them to <https://gw2rpc.info/map>. Written in Rust, runs as a small Docker container.
 
 ## Privacy
 

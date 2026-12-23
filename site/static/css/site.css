@@ -224,6 +224,14 @@ button.video { cursor: pointer; }
 .release ul { grid-area: 1 / 2 / span 3; max-width: 46em; margin: 3px 0 0; padding-left: 1.1em; }
 .release li { margin-bottom: 7px; }
 
+.prose { padding: 34px 0 96px; }
+.prose h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
+.prose h2 { margin-top: 44px; font-size: 1.9rem; scroll-margin-top: 24px; }
+.prose p, .prose ul { max-width: 44em; margin: 12px 0 0; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: 9px; }
+.prose .date { margin-top: 44px; color: var(--text-soft); }
+
 @media (max-width: 860px) {
   .ways, .live .wrap, .announcer .wrap, .faq, .closing { grid-template-columns: minmax(0, 1fr); }
   .ways h3 + p { min-height: 0; }

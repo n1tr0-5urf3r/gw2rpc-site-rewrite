@@ -66,3 +66,12 @@ pause.addEventListener('click', () => { paused = !paused; schedule() })
 
 show(0)
 schedule()
+
+// Says how many players are on the live map, as soon as there are any.
+fetch('/api/live/players')
+  .then((response) => (response.ok ? response.json() : null))
+  .then((answer) => {
+    const count = answer?.players?.length ?? 0
+    if (count > 0) document.getElementById('hero-map-text').textContent = `${count} ${count === 1 ? 'player is' : 'players are'} exploring Tyria right now`
+  })
+  .catch(() => {})

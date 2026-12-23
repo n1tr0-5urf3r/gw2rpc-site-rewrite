@@ -28,11 +28,11 @@
     <header class="topbar">
       <a class="brand" href="/"><img src="/static/img/logo.png" alt="" width="36" height="36" />GW2RPC</a>
       <nav aria-label="Main">
-        <a href="#try">Try it</a>
+        <a class="wide-only" href="#try">Try it</a>
         <a href="#install">Install</a>
-        <a href="/map/">Live map</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://discord.gg/SSqkNrM">Support</a>
+        <a class="to-map" href="/map/">Live map</a>
+        <a class="wide-only" href="#faq">FAQ</a>
+        <a class="wide-only" href="https://discord.gg/SSqkNrM">Support</a>
       </nav>
     </header>
 
@@ -46,12 +46,19 @@
             <p>GW2RPC shows your friends where you are, what you play and which boss is giving you trouble. It updates by itself while you play.</p>
             <div class="actions">
               <a class="button" href="https://github.com/Maselkov/GW2RPC/releases/latest/download/gw2rpc_installer.exe">Download for Windows</a>
-              <a class="button quiet" href="#install">Get the Blish HUD module</a>
+              <a class="button quiet" href="#install">For Blish HUD or Nexus</a>
             </div>
           </div>
 
-          <div class="hero-status">
-            <div id="hero-card"></div>
+          <div class="hero-side">
+            <a class="hero-map" href="/map/">
+              <img src="/static/img/live-map.webp" alt="" width="760" height="320" />
+              <span class="hero-map-title">Live map</span>
+              <span id="hero-map-text">See who is exploring Tyria right now</span>
+            </a>
+            <div class="hero-status">
+              <div id="hero-card"></div>
+            </div>
           </div>
 
           <div class="scenes">
@@ -130,8 +137,8 @@
       <section class="install" id="install" aria-labelledby="install-title">
         <span id="usage"></span>
         <div class="wrap">
-          <h2 id="install-title">Two ways to get it</h2>
-          <p class="lead">Both show the same status, so pick one of them. You need the <a href="https://discord.com/download">Discord desktop app</a> for either.</p>
+          <h2 id="install-title">Three ways to get it</h2>
+          <p class="lead">They all show the same status, so pick one of them. You need the <a href="https://discord.com/download">Discord desktop app</a> for each.</p>
 
           <div class="ways">
             <article>
@@ -162,6 +169,20 @@
                 <li>Click <b>Enable</b>.</li>
               </ol>
               <p class="note">Turn off the standalone client and the older Discord Rich Presence module first. They would compete for your status.</p>
+            </article>
+
+            <article>
+              <h3>Raidcore Nexus addon</h3>
+              <p>Runs inside the game if you use <a href="https://raidcore.gg/Nexus">Raidcore Nexus</a>. It can also show the size of your party or squad, and works on Linux.</p>
+              <div class="actions">
+                <a class="button quiet" href="https://github.com/Maselkov/GW2RPC-Nexus/releases">Coming soon</a>
+              </div>
+              <ol>
+                <li>Move <code>gw2rpc_nexus.dll</code> to the <code>addons</code> folder of Guild Wars 2.</li>
+                <li>Open Nexus in the game and load <b>GW2RPC</b>.</li>
+                <li>Optional: enter your API key in the addon's options to show your guild tag and region.</li>
+              </ol>
+              <p class="note">The first release is being prepared. The party and squad size needs the Nexus addon RealTime API. On Linux, Discord also needs a <a href="https://github.com/Maselkov/GW2RPC#linux">bridge</a>.</p>
             </article>
           </div>
         </div>
@@ -248,23 +269,23 @@
           </details>
           <details>
             <summary>Can I use several API keys?</summary>
-            <p>Yes. In the standalone client, separate them with commas in <code>config.ini</code>. You do not need to restart it when you switch accounts. Blish HUD manages the keys for the module.</p>
+            <p>Yes. In the standalone client, separate them with commas in <code>config.ini</code>. You do not need to restart it when you switch accounts. Blish HUD manages the keys for the module, and the Nexus addon has a field for them in its options.</p>
           </details>
           <details>
             <summary>Can I hide the point of interest?</summary>
-            <p>Yes, everywhere or only in World vs. World. The options are in <code>config.ini</code>, or in the module's settings in Blish HUD.</p>
+            <p>Yes, everywhere or only in World vs. World. The options are in <code>config.ini</code>, in the module's settings in Blish HUD, or in the addon's options in Nexus.</p>
           </details>
           <details>
             <summary>How do I set up the raid announcer?</summary>
-            <p>Create a <a href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks">Discord webhook</a>. In the standalone client, enter its address in <code>config.ini</code> after <code>WebHook =</code> and make sure that <code>AnnounceRaid</code> is <code>True</code>. In Blish HUD, paste it into the module's settings. You can separate several addresses with commas.</p>
+            <p>Create a <a href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks">Discord webhook</a>. In the standalone client, enter its address in <code>config.ini</code> after <code>WebHook =</code> and make sure that <code>AnnounceRaid</code> is <code>True</code>. In Blish HUD and Nexus, paste it into the settings of GW2RPC. You can separate several addresses with commas.</p>
           </details>
           <details>
             <summary>How do I turn the raid announcer off?</summary>
-            <p>Right-click the tray icon of the standalone client and click <b>Announce raids</b>. The entry only appears if you have set up a webhook. In Blish HUD, turn off <b>Announce when I tag up</b>.</p>
+            <p>Right-click the tray icon of the standalone client and click <b>Announce raids</b>. The entry only appears if you have set up a webhook. In Blish HUD and Nexus, turn off <b>Announce when I tag up</b>.</p>
           </details>
           <details>
             <summary>How do I set up multiboxing?</summary>
-            <p>Start each game with its own name after the <code>-mumble</code> parameter, which GW2Launcher can also do for you. The <a href="https://wiki.guildwars2.com/wiki/Command_line_arguments#-mumble_.3Cstring.3E">wiki</a> has the details. The standalone client then follows the window you are using. The Blish HUD module follows the game that Blish HUD is attached to.</p>
+            <p>Start each game with its own name after the <code>-mumble</code> parameter, which GW2Launcher can also do for you. The <a href="https://wiki.guildwars2.com/wiki/Command_line_arguments#-mumble_.3Cstring.3E">wiki</a> has the details. The standalone client then follows the window you are using. The Blish HUD module follows the game that Blish HUD is attached to, and with Nexus, each game has its own status.</p>
           </details>
           <details>
             <summary>How can I use command line arguments with the launcher?</summary>
@@ -272,7 +293,7 @@
           </details>
           <details>
             <summary>Is GW2RPC open source?</summary>
-            <p>Yes. Both versions are <a href="https://github.com/Maselkov/GW2RPC">on GitHub</a>.</p>
+            <p>Yes. All versions are <a href="https://github.com/Maselkov/GW2RPC">on GitHub</a>.</p>
           </details>
         </div>
       </section>
@@ -280,6 +301,7 @@
       <section class="wrap closing">
         <div id="changelog">
           <h2>Latest news</h2>
+          <p>The <b><a href="/map/">live map</a></b> is online. The next versions of GW2RPC let you appear on it, if you want to.</p>
           <p><b>GW2RPC for Blish HUD</b> is here: the same status as before, now as a module for the overlay.</p>
           <p><b>v2.55</b> of the standalone client added the elite specializations of Visions of Eternity.</p>
           <p><a href="/changelog/">All changes since 2017</a></p>

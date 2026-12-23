@@ -1,0 +1,2 @@
+# The website and its scripts run on Linux, so keep its line endings on Windows as well.
+* text=auto eol=lf
